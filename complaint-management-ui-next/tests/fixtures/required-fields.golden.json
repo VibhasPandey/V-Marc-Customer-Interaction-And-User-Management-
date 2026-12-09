@@ -1,0 +1,81 @@
+{
+  "formType": "complaint",
+  "generator": "scripts/generate-required-golden.ts",
+  "canonicalFormat": "for each case in dimension-key order: sorted unique getRequiredFields('complaint', form) joined with '|', plus '\\n'",
+  "dimensions": {
+    "category": [
+      "",
+      "FMEG",
+      "Verticals",
+      "Enquiry",
+      "Coupon",
+      "Marcomm",
+      "Credit Note",
+      "Other"
+    ],
+    "requestSubType": [
+      "",
+      "Repair/Replacement",
+      "Other Query"
+    ],
+    "warrantyStatus": [
+      "Unknown",
+      "Known"
+    ],
+    "partnerResponse": [
+      "Awaiting",
+      "Replaced"
+    ],
+    "callerType": [
+      "",
+      "Customer",
+      "Other",
+      "Dealer/Retailer",
+      "Distributor",
+      "Project buyer/Consultant"
+    ],
+    "ticketStatus": [
+      "Open",
+      "Pending At"
+    ],
+    "cnIssue": [
+      "",
+      "Delayed",
+      "Amount wrong",
+      "Not showing in account",
+      "Other"
+    ],
+    "couponIssueType": [
+      "",
+      "Non-functioning",
+      "Code already used",
+      "Pending KYC"
+    ],
+    "queryType": [
+      "",
+      "Order status",
+      "Dispatch or delivery delay",
+      "Other"
+    ],
+    "city": [
+      "",
+      "Lucknow",
+      "Other"
+    ]
+  },
+  "caseCount": 276480,
+  "hashAlgorithm": "sha256",
+  "hash": {
+    "all": "57c078e59bbba081d58c311b8e24f31d3f45399c2cb48276a111379a1ee94ee8",
+    "byCategory": {
+      "": "69b90991ae66b4dc339727968050a3bb20ad1144f215e896feec78ff36e07b8b",
+      "FMEG": "7033056f6c889f5e314706f3b71ce9b93e8556c407db2fa6e3336efa60fcbe92",
+      "Verticals": "cfb1315a4da59be107f970f9b3e7388caa88e3313abbc41bd48a22faccba5e74",
+      "Enquiry": "96e8801b38ae229301acb4627357d13883f8272c6f8b1e9a5c9f351587bd044d",
+      "Coupon": "d5452bb33459f6f71be9cc4e992725e24d29957e6af28d0b5ce64c03f409079b",
+      "Marcomm": "791fb0516ce527e19d1828509c481909de58e650ee0d37489588373e5e0c396a",
+      "Credit Note": "f600145e42f41db552b3c546a24ed216b60ec1359a17b8d5ff926590e7364ed8",
+      "Other": "14eaefc3de34a9b141c5fb8c6412fa3c70b9ddbe124a657a8af0a908a9722af9"
+    }
+  }
+}
