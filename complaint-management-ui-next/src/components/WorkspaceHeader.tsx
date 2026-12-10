@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Bell, Moon, Search, Sun } from 'lucide-react';
+import { Bell, Moon, Search, Sun, UsersCollaboration } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import vMarcLogo from '@/assets/v-marc-mark.png';
@@ -16,13 +16,21 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
     <>
       <header className="fixed inset-x-0 top-0 z-40 h-16 border-b border-qm-border bg-qm-card">
         <div className="relative flex h-full items-center gap-3 px-4 min-[720px]:px-6">
-          {backButton}
+          {/* {backButton} */}
           <div className="flex min-w-0 shrink-0 items-center gap-3">
-            <img src={vMarcLogo} alt="V-Marc logo" className="size-10 shrink-0 object-contain min-[1200px]:hidden" />
-            <div className="hidden min-w-0 leading-tight min-[900px]:block"><p className="truncate text-sm font-bold">CISM</p><p className="text-[11px] text-qm-muted">Customer Interaction and Service Management</p></div>
+            <img src={vMarcLogo} alt="V-Marc" className="size-10 shrink-0 object-contain min-[1200px]:hidden" />
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] bg-qm-blue text-white shadow-[0_4px_12px_rgba(40,100,232,0.24)]">
+                <UsersCollaboration aria-hidden className="size-[22px]" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[23px] font-black leading-none tracking-[0.06em] text-qm-text">CISM</p>
+                <p className="mt-1.5 hidden truncate text-[10px] font-semibold leading-none tracking-[0.035em] text-qm-muted min-[900px]:block">Customer Interaction &amp; Service Management</p>
+              </div>
+            </div>
           </div>
-          {centerContent ?? <form className="mx-auto w-full min-w-0 max-w-[420px] min-[720px]:absolute min-[720px]:left-1/2 min-[720px]:w-[min(420px,38vw)] min-[720px]:-translate-x-1/2" onSubmit={(event) => event.preventDefault()}>
-            <div className="relative"><Search aria-hidden className="absolute left-4 top-3 size-4 text-qm-placeholder" /><Input aria-label="Search" placeholder="Search" className="h-10 rounded-full border-qm-input bg-qm-page pl-[42px] focus-visible:border-qm-blue/60 focus-visible:ring-[3px] focus-visible:ring-qm-blue/20 focus-visible:bg-qm-card" /></div>
+          {centerContent ?? <form className="mx-auto w-full min-w-0 max-w-105 min-[720px]:absolute min-[720px]:left-1/2 min-[720px]:w-[min(420px,38vw)] min-[720px]:-translate-x-1/2" onSubmit={(event) => event.preventDefault()}>
+            <div className="relative"><Search aria-hidden className="absolute left-4 top-3 size-4 text-qm-placeholder" /><Input aria-label="Search" placeholder="Search" className="h-10 rounded-full border-qm-input bg-qm-page pl-10 focus-visible:border-qm-blue/60 focus-visible:ring-[3px] focus-visible:ring-qm-blue/20 focus-visible:bg-qm-card" /></div>
           </form>}
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <Button variant="ghost" size="icon" aria-label="Notifications" className="size-9 rounded-lg text-qm-muted hover:bg-qm-blue-tint hover:text-qm-blue"><Bell className="size-4" /></Button>
