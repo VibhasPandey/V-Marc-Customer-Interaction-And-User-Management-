@@ -109,8 +109,10 @@ export const repairFields = (category: 'FMEG' | 'Verticals'): Array<FieldDef> =>
   {
     id: 'invoiceNo',
     label: 'Proof of purchase',
-    control: 'text',
+    control: 'select',
     required: true,
+    options: ['Invoice copy', 'Warranty card', 'Dealer bill', 'Payment receipt', 'Other'],
+    placeholder: 'Select proof of purchase',
     visible: (c) => isRepair(c) && c.form.warrantyStatus === 'Unknown',
   },
   { id: 'purchasedFrom', label: 'Purchased from', control: 'text', placeholder: 'Dealer or shop (optional)', visible: isRepair },
