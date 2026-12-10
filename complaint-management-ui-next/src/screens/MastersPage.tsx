@@ -68,6 +68,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
   const [search, setSearch] = useState('');
   const [newOption, setNewOption] = useState('');
   const [feedback, setFeedback] = useState('');
+  const SelectedMasterIcon = selectedMaster.icon;
   const parentOptions = activeField?.parentKey ? getOptions(activeField.parentKey) : [];
   const optionList = activeField
     ? getOptions(activeField.key, activeField.parentKey ? activeParent : undefined)
@@ -126,13 +127,16 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
 
       <main className="min-h-screen transition-[margin] duration-300 motion-reduce:transition-none" style={{ marginLeft: wide ? menuWidth : 0 }}>
         <div className="mx-auto max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-8">
-          <div className="mb-7">
-            <p className="mb-2 text-xs font-medium text-qm-muted">Workspace <span className="mx-1">/</span> Administration</p>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Masters</h1>
-            <p className="mt-1.5 text-sm text-qm-muted">Browse dropdown fields by the request category and type where they are used.</p>
+          <div className="mb-6 flex flex-col justify-between gap-4 border-b border-qm-border pb-5 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-qm-muted">Workspace <span className="mx-1 text-qm-border">/</span> Administration</p>
+              <h1 className="text-[26px] font-semibold tracking-tight sm:text-[30px]">Masters</h1>
+              <p className="mt-1.5 max-w-2xl text-sm text-qm-muted">Manage the dropdown options used across request categories.</p>
+            </div>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-qm-border bg-qm-card px-3 py-2 text-xs font-medium text-qm-muted"><ListFilter aria-hidden className="size-3.5 text-qm-blue" /> 3 master lists</span>
           </div>
 
-          <section aria-label="Master areas" className="mb-8 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <section aria-label="Master areas" className="mb-7 grid items-stretch gap-3 md:grid-cols-2 xl:grid-cols-3">
             {masterCatalog.map(({ key, name, description, icon: Icon, accent }) => {
               const active = key === selectedKey;
               return (
@@ -141,41 +145,38 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                   type="button"
                   aria-pressed={active}
                   onClick={() => { setSelectedKey(key); setActiveField(null); }}
-                  className={`flex min-h-40 flex-col rounded-[20px] border bg-qm-card p-5 text-left text-qm-text ring-1 ring-qm-border transition-colors hover:border-qm-blue/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qm-blue sm:p-6 ${active ? 'border-qm-blue/50 shadow-sm' : 'border-qm-border'}`}
+                  className={`flex min-h-[132px] flex-col rounded-2xl border p-4 text-left text-qm-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qm-blue sm:p-5 ${active ? 'border-qm-blue/40 bg-qm-blue-tint/35 shadow-sm' : 'border-qm-border bg-qm-card hover:border-qm-blue/30 hover:bg-qm-blue-tint/15'}`}
                 >
-                  <span className="mb-4 flex items-start justify-between gap-3">
-                    <span className={`flex size-11 items-center justify-center rounded-2xl ${accent}`}><Icon aria-hidden className="size-5" /></span>
-                    <ChevronRight aria-hidden className={`mt-1 size-4 transition-transform ${active ? 'translate-x-0.5 text-qm-blue' : 'text-qm-muted'}`} />
+                  <span className="mb-3 flex items-center justify-between gap-3">
+                    <span className={`flex size-9 items-center justify-center rounded-xl ${accent}`}><Icon aria-hidden className="size-[18px]" /></span>
+                    <ChevronRight aria-hidden className={`size-4 transition-transform ${active ? 'translate-x-0.5 text-qm-blue' : 'text-qm-muted'}`} />
                   </span>
-                  <span className="text-sm font-semibold">{name}</span>
-                  <span className="mt-1.5 text-xs leading-5 text-qm-muted">{description}</span>
+                  <span className="text-[13px] font-semibold">{name}</span>
+                  <span className="mt-1 text-xs leading-[1.45] text-qm-muted">{description}</span>
                 </button>
               );
             })}
           </section>
 
-          <section aria-labelledby="selected-master-title">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div className={`grid items-start gap-5 ${activeField ? 'xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.92fr)]' : ''}`}>
+          <section aria-labelledby="selected-master-title" className="min-w-0">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-qm-border pb-3">
               <div>
-                <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-qm-blue">Selected master</p>
-                <h2 id="selected-master-title" className="text-lg font-semibold tracking-tight">{selectedMaster.name}</h2>
-                <p className="mt-1 text-xs text-qm-muted">Field lists are grouped by where they appear in the request form.</p>
+                <div className="mb-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-qm-muted"><span className={`flex size-6 items-center justify-center rounded-lg ${selectedMaster.accent}`}><SelectedMasterIcon aria-hidden className="size-3.5" /></span>Master fields</div>
+                <h2 id="selected-master-title" className="text-base font-semibold tracking-tight">{selectedMaster.name}</h2>
+                <p className="mt-1 text-xs text-qm-muted">Fields are grouped by the request context where they appear.</p>
               </div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-qm-border bg-qm-card px-3 py-1.5 text-[11px] font-medium text-qm-muted">
-                <ListFilter aria-hidden className="size-3.5 text-qm-blue" />
-                {selectedMaster.groups.length} request contexts
-              </span>
+              <span className="rounded-lg bg-qm-page px-2.5 py-1.5 text-[11px] font-medium text-qm-muted">{selectedMaster.groups.length} contexts</span>
             </div>
 
-            <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <div className={`grid items-start gap-3 ${activeField ? 'xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
               {selectedMaster.groups.map((group) => (
-                <Card key={`${group.context}-${group.detail}`} className="gap-0 rounded-[18px] border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
-                  <div className="border-b border-qm-border px-4 py-4">
+                <Card key={`${group.context}-${group.detail}`} className="gap-0 rounded-2xl border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
+                  <div className="border-b border-qm-border px-4 py-3.5">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-sm font-semibold">{group.context}</h3>
-                      <span className="size-2 rounded-full bg-qm-blue/70" aria-hidden />
+                      <h3 className="text-[13px] font-semibold">{group.context}</h3>
+                      <span className="rounded-md bg-qm-page px-2 py-1 text-[10px] font-medium text-qm-muted">{group.detail}</span>
                     </div>
-                    <p className="mt-1 text-xs text-qm-muted">{group.detail}</p>
                   </div>
                   <ul className="divide-y divide-qm-border px-4">
                     {group.fields.map((field) => {
@@ -188,7 +189,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                             type="button"
                             aria-pressed={selected}
                             onClick={() => openField(field, `${group.context} · ${group.detail}`)}
-                            className={`flex min-h-[62px] w-full items-center justify-between gap-3 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-qm-blue ${selected ? 'text-qm-blue' : 'text-qm-text'}`}
+                            className={`group/field flex min-h-[58px] w-full items-center justify-between gap-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-qm-blue ${selected ? 'text-qm-blue' : 'text-qm-text'}`}
                           >
                             <span className="min-w-0">
                               <span className="block truncate text-[13px] font-medium">{field.name}</span>
@@ -198,7 +199,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                                 </span>
                               )}
                             </span>
-                            <span className="flex shrink-0 items-center gap-2 text-[10px] font-semibold text-qm-muted"><span>{count} options</span><ChevronRight aria-hidden className="size-3.5 text-qm-blue" /></span>
+                            <span className="flex shrink-0 items-center gap-2 text-[10px] font-medium text-qm-muted"><span>{count} options</span><span className="text-qm-blue opacity-0 transition-opacity group-hover/field:opacity-100 group-focus-visible/field:opacity-100">Manage</span><ChevronRight aria-hidden className="size-3.5 text-qm-blue" /></span>
                           </button>
                         </li>
                       );
@@ -210,7 +211,8 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
           </section>
 
           {activeField && (
-            <Card className="mt-5 gap-0 rounded-[20px] border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
+            <aside aria-label={`${activeField.name} option manager`} className="min-w-0 xl:sticky xl:top-20">
+            <Card className="gap-0 rounded-2xl border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-qm-border px-5 py-4 sm:px-6">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-qm-blue">{activeField.context}</p>
@@ -220,7 +222,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                 <Button type="button" variant="ghost" size="icon" aria-label="Close option manager" onClick={() => { setActiveField(null); setFeedback(''); }} className="size-10 rounded-xl text-qm-muted hover:bg-qm-blue-tint hover:text-qm-text"><X className="size-4" /></Button>
               </div>
 
-              <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(230px,0.8fr)_minmax(0,1.2fr)]">
+              <div className="grid gap-5 p-4 sm:p-5">
                 <div className="space-y-4">
                   {activeField.parentKey && (
                     <label className="block">
@@ -241,7 +243,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                   </form>
                   <div className="flex items-start gap-2 rounded-xl bg-qm-blue-tint/60 px-3 py-2.5 text-[11px] leading-5 text-qm-muted">
                     <Info aria-hidden className="mt-0.5 size-3.5 shrink-0 text-qm-blue" />
-                    <p>Changes are saved in this browser and are used by the matching dropdown in New Request.</p>
+                    <p>Updates here are reflected in the matching dropdown in New Request.</p>
                   </div>
                 </div>
 
@@ -264,9 +266,11 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                   </ul>
                 </div>
               </div>
-              {feedback && <p role="status" className="border-t border-qm-border px-5 py-3 text-xs font-medium text-qm-blue sm:px-6">{feedback}</p>}
+              {feedback && <p role="status" className="border-t border-qm-border px-4 py-3 text-xs font-medium text-qm-blue sm:px-5">{feedback}</p>}
             </Card>
+            </aside>
           )}
+          </div>
         </div>
       </main>
     </div>

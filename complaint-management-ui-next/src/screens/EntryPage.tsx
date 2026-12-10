@@ -19,7 +19,7 @@ export default function EntryPage({ isDark, onToggleTheme, onEnter }: EntryPageP
         <Card className="mt-9 w-full gap-0 rounded-[20px] border border-[#22C55E]/15 bg-card/90 p-5 backdrop-blur-sm sm:p-6">
           <label htmlFor="department" className="mb-2 block text-left text-sm font-medium">Choose your department</label>
           <div className="relative">
-            <select id="department" className="h-11 w-full appearance-none rounded-2xl border border-input bg-background px-3 pr-10 text-sm outline-none focus-visible:border-[#22C55E] focus-visible:ring-2 focus-visible:ring-[#22C55E]/30">
+            <select id="department" className="h-11 w-full appearance-none rounded-2xl border border-input bg-background px-3 pr-10 text-sm outline-none focus-visible:border-qm-blue/60 focus-visible:ring-[3px] focus-visible:ring-qm-blue/20">
               <option>HR</option>
             </select>
             <ChevronDown aria-hidden className="pointer-events-none absolute right-3 top-3 size-4 text-muted-foreground" />
