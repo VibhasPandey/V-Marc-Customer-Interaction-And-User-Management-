@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { ChevronLeft, ChevronRight, Grid2X2, List, LogOut, Menu, Plus, Ticket, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Grid2X2, List, LogOut, Menu, Plus, Settings2, Ticket, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export type WorkspacePage = 'dashboard' | 'requests' | 'request' | 'helpDesk';
+export type WorkspacePage = 'dashboard' | 'requests' | 'request' | 'helpDesk' | 'masters';
 
 type WorkspaceSidebarProps = {
   wide: boolean;
@@ -21,6 +21,7 @@ type WorkspaceSidebarProps = {
 
 const navItems = [
   { page: 'dashboard', label: 'Dashboard', icon: Grid2X2 },
+  { page: 'masters', label: 'Masters', icon: Settings2 },
   { page: 'requests', label: 'Requests', icon: List },
   { page: 'request', label: 'New request', icon: Plus },
   { page: 'helpDesk', label: 'Help Desk', icon: Ticket },

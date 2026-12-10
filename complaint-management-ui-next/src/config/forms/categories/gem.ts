@@ -1,6 +1,7 @@
 import { MessageSquareText } from 'lucide-react';
 
 import type { CategoryDef } from './shared';
+import { masterOptionSeeds } from '@/data/masterOptionSeeds';
 
 /** GEM query details follow the FMEG Other Query pattern, tailored to tenders and contracts. */
 export const gem: CategoryDef = {
@@ -20,16 +21,8 @@ export const gem: CategoryDef = {
           label: 'Query type',
           control: 'select',
           required: true,
-          options: [
-            'Bid or tender clarification',
-            'Product or specification information',
-            'Rate or price',
-            'Order status',
-            'Dispatch or delivery delay',
-            'Short supply or packing damage',
-            'Contract or payment query',
-            'Other',
-          ],
+          options: masterOptionSeeds['enquiry.gem.queryType']['*'],
+          masterOptionKey: 'enquiry.gem.queryType',
           placeholder: 'Select query type',
         },
         {

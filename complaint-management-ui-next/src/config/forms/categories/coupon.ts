@@ -1,18 +1,10 @@
 import { MessageSquareText } from 'lucide-react';
 
 import { digitsOnly } from '../types';
+import { masterOptionSeeds } from '@/data/masterOptionSeeds';
 import type { CategoryDef } from './shared';
 
-const solutionsByIssue: Record<string, string[]> = {
-  'Non-functioning': ['Retry scanning the code', 'Check app and network connection', 'Verify the code is valid', 'Escalate for technical support'],
-  'Pending KYC': ['Complete KYC in the app', 'Upload the requested documents', 'Check KYC status later', 'Escalate for KYC support'],
-  'Not received': ['Check the registered mobile number', 'Verify eligibility', 'Request the coupon to be resent', 'Escalate for support'],
-  'Code already used': ['Check redemption history', 'Verify the coupon code', 'Escalate for code verification'],
-  'Points not credited': ['Refresh the points balance', 'Verify scan status', 'Allow processing time', 'Escalate for points review'],
-  'KYC rejected': ['Review the rejection reason', 'Correct details and resubmit KYC', 'Escalate for KYC review'],
-  'Redemption or payout delay': ['Check redemption status', 'Verify payout details', 'Allow processing time', 'Escalate for payout support'],
-  Other: ['Provide guidance', 'Arrange a follow-up', 'Escalate for support'],
-};
+const solutionsByIssue = masterOptionSeeds['complaint.coupon.relevantSolution'];
 
 export const coupon: CategoryDef = {
   name: 'Coupon',
@@ -31,7 +23,8 @@ export const coupon: CategoryDef = {
           label: 'Issue type',
           control: 'select',
           required: true,
-          options: ['Non-functioning', 'Pending KYC', 'Not received', 'Code already used', 'Points not credited', 'KYC rejected', 'Redemption or payout delay', 'Other'],
+          options: masterOptionSeeds['complaint.coupon.issueType']['*'],
+          masterOptionKey: 'complaint.coupon.issueType',
           placeholder: 'Select issue',
           sideEffects: () => ({ relevantSolution: '' }),
         },
@@ -40,6 +33,8 @@ export const coupon: CategoryDef = {
           label: 'Relevant Solutions',
           control: 'select',
           options: (c) => solutionsByIssue[c.form.couponIssueType] ?? [],
+          masterOptionKey: 'complaint.coupon.relevantSolution',
+          masterOptionParent: (c) => c.form.couponIssueType,
           placeholder: 'Select an issue type first',
           readOnly: (c) => !c.form.couponIssueType,
         },
@@ -76,7 +71,8 @@ export const coupon: CategoryDef = {
           id: 'kycStatus',
           label: 'KYC status shown in app',
           control: 'select',
-          options: ['Pending', 'Rejected', 'Approved'],
+          options: masterOptionSeeds['complaint.coupon.kycStatus']['*'],
+          masterOptionKey: 'complaint.coupon.kycStatus',
           placeholder: 'Select status (optional)',
         },
       ],

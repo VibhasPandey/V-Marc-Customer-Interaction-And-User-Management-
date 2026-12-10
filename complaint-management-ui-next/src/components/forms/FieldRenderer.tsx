@@ -1,11 +1,13 @@
 import { cx, span2, spanAll } from '@/config/requestFormStyles';
 import { resolve, type FieldApi, type FieldDef } from '@/config/forms/types';
 import { AreaField, PhoneField, SelectField, TextField } from './requestFormFields';
+import { useMasterOptions } from '@/hooks/useMasterOptions';
 
 type FieldRendererProps<D> = { def: FieldDef<D>; api: FieldApi<D> };
 
 /** Renders one config field through the shared field primitives. */
 export default function FieldRenderer<D>({ def, api }: FieldRendererProps<D>) {
+  const masterOptions = useMasterOptions();
   const { form, update, errorFor, isRequired } = api;
   const ctx = { form, formType: api.formType };
   if (def.visible && !def.visible(ctx)) return null;
@@ -30,12 +32,16 @@ export default function FieldRenderer<D>({ def, api }: FieldRendererProps<D>) {
   };
 
   if (def.control === 'select') {
+    const configuredOptions = resolve(def.options ?? [], ctx);
+    const options = def.masterOptionKey
+      ? masterOptions.getOptions(def.masterOptionKey, def.masterOptionParent?.(ctx), configuredOptions)
+      : configuredOptions;
     return (
       <SelectField
         {...common}
         value={value}
         onChange={change}
-        options={resolve(def.options ?? [], ctx)}
+        options={options}
         placeholder={def.placeholder ?? ''}
         disabled={readOnly}
       />

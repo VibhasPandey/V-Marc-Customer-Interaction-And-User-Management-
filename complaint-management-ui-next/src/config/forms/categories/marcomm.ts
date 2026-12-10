@@ -1,8 +1,9 @@
 import { MessageSquareText } from 'lucide-react';
 
 import type { CategoryDef } from './shared';
+import { masterOptionSeeds } from '@/data/masterOptionSeeds';
 
-const marcommOptions = ['Damaged', 'Not installed', 'Wrong content', 'New request', 'Removal', 'Payment or claim'];
+const marcommOptions = masterOptionSeeds['complaint.marcomm.issueType']['*'];
 
 export const marcomm: CategoryDef = {
   name: 'Marcomm',
@@ -21,7 +22,9 @@ export const marcomm: CategoryDef = {
           label: 'Item',
           control: 'select',
           required: true,
-          options: ['Banner', 'Hoarding', 'Wall painting', 'Branding or POP material', 'Catalogue', 'Other'],
+          options: masterOptionSeeds['product.marcomm.item']['*'],
+          sideEffects: () => ({ marcommIssue: '', marcommRequirement: '' }),
+          masterOptionKey: 'product.marcomm.item',
           placeholder: 'Select item',
         },
         {
@@ -30,6 +33,8 @@ export const marcomm: CategoryDef = {
           control: 'select',
           required: true,
           options: marcommOptions,
+          masterOptionKey: 'complaint.marcomm.issueType',
+          masterOptionParent: (c) => c.form.marcommItem,
           placeholder: 'Select issue',
           visible: (c) => c.form.nature === 'Complaint',
         },
@@ -39,6 +44,8 @@ export const marcomm: CategoryDef = {
           control: 'select',
           required: true,
           options: marcommOptions,
+          masterOptionKey: 'enquiry.marcomm.requirement',
+          masterOptionParent: (c) => c.form.marcommItem,
           placeholder: 'Select requirement',
           visible: (c) => c.form.nature === 'Enquiry',
         },

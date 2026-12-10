@@ -1,6 +1,7 @@
 import { MessageSquareText } from 'lucide-react';
 
 import type { CategoryDef } from './shared';
+import { masterOptionSeeds } from '@/data/masterOptionSeeds';
 
 export const enquiry: CategoryDef = {
   name: 'Enquiry',
@@ -19,7 +20,8 @@ export const enquiry: CategoryDef = {
           label: 'Enquiry type',
           control: 'select',
           required: true,
-          options: ['New dealership', 'Price or quote', 'Bulk or project requirement', 'Product information', 'Catalogue or sample', 'Follow-up on earlier lead'],
+          options: masterOptionSeeds['enquiry.enquiry.enquiryType']['*'],
+          masterOptionKey: 'enquiry.enquiry.enquiryType',
           placeholder: 'Select enquiry type',
         },
         {
@@ -42,7 +44,8 @@ export const enquiry: CategoryDef = {
           label: 'Lead source',
           control: 'select',
           required: true,
-          options: ['Hoarding or banner', 'Advertisement', 'Dealer or word of mouth', 'WhatsApp', 'Website', 'Other'],
+          options: masterOptionSeeds['enquiry.enquiry.leadSource']['*'],
+          masterOptionKey: 'enquiry.enquiry.leadSource',
           placeholder: 'Select lead source',
         },
         {

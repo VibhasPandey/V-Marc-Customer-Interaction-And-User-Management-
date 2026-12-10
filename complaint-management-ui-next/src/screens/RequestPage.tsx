@@ -12,7 +12,7 @@ import type { Request } from '@/types/requests';
 type RequestPageProps = {
   requestCount: number; countFlash: boolean; isDark: boolean;
   requests: Request[];
-  onToggleTheme: () => void; onCreated: (form: RequestFormData, id: string) => void; onUpdated?: (form: RequestFormData, id: string) => void; onCancel: () => void; onOpenHelpDesk: () => void; onLogout: () => void;
+  onToggleTheme: () => void; onCreated: (form: RequestFormData, id: string) => void; onUpdated?: (form: RequestFormData, id: string) => void; onCancel: () => void; onOpenHelpDesk: () => void; onOpenMasters: () => void; onLogout: () => void;
   selectedRequest?: Request;
 };
 
@@ -32,7 +32,7 @@ function makeInitialValues(request: Request): RequestFormData {
   };
 }
 
-export default function RequestPage({ requestCount, countFlash, isDark, requests, onToggleTheme, onCreated, onUpdated, onCancel, onOpenHelpDesk, onLogout, selectedRequest }: RequestPageProps) {
+export default function RequestPage({ requestCount, countFlash, isDark, requests, onToggleTheme, onCreated, onUpdated, onCancel, onOpenHelpDesk, onOpenMasters, onLogout, selectedRequest }: RequestPageProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const [message, setMessage] = useState('');
   const [messageTimer, setMessageTimer] = useState<ReturnType<typeof setTimeout>>();
@@ -46,6 +46,7 @@ export default function RequestPage({ requestCount, countFlash, isDark, requests
   const handleSidebarNavigate = (page: WorkspacePage) => {
     if (page === 'dashboard' || page === 'requests') onCancel();
     else if (page === 'helpDesk') onOpenHelpDesk();
+    else if (page === 'masters') onOpenMasters();
     else showMessage(selectedRequest ? 'You are already viewing this request.' : 'You are already on the new request form.');
   };
   const handleSubmit = (form: RequestFormData, id: string) => {

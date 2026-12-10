@@ -1,6 +1,7 @@
 import { MessageSquareText } from 'lucide-react';
 
 import type { CategoryDef } from './shared';
+import { masterOptionSeeds } from '@/data/masterOptionSeeds';
 
 /** MVCC query details follow the FMEG Other Query pattern, tailored to cable orders. */
 export const mvcc: CategoryDef = {
@@ -20,16 +21,8 @@ export const mvcc: CategoryDef = {
           label: 'Query type',
           control: 'select',
           required: true,
-          options: [
-            'Product information',
-            'Technical specification or test certificate',
-            'Order status',
-            'Dispatch or delivery delay',
-            'Short supply or packing damage',
-            'Rate or price',
-            'Product quality concern',
-            'Other',
-          ],
+          options: masterOptionSeeds['enquiry.mvcc.queryType']['*'],
+          masterOptionKey: 'enquiry.mvcc.queryType',
           placeholder: 'Select query type',
         },
         {

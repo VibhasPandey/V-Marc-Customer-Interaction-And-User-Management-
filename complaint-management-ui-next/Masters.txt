@@ -1,0 +1,21 @@
+Product Master 
+  Product Group 
+  Model 
+  Item 
+  
+
+Complaint Master
+  Complaint Category 
+  Partner Response 
+  Issue Type 
+  Relevant Solutions 
+  Kyc status shown in app 
+
+
+
+
+Enquiry Master 
+  Query Type 
+  Enquiry Type 
+  Lead source 
+  Requirement 

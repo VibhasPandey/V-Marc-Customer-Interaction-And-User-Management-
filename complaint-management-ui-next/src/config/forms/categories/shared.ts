@@ -1,4 +1,5 @@
 import { verticalMaster } from '@/lib/constants.ts';
+import { masterOptionSeeds } from '@/data/masterOptionSeeds';
 import { addHoursLocal } from '@/lib/requestForm/helpers.ts';
 import type { Ctx, FieldDef, SectionDef } from '../types';
 
@@ -13,27 +14,12 @@ export const isFmegOrVerticals = (c: Ctx) => c.form.category === 'FMEG' || c.for
 export const isMarcomm = (c: Ctx) => c.form.category === 'Marcomm';
 export const isCreditNote = (c: Ctx) => c.form.category === 'Credit Note';
 
-export const productGroupOptions = ['Fan', 'Geyser', 'Switchgear', 'Other'];
+export const productGroupOptions = masterOptionSeeds['product.productGroup']['*'];
 /** Temporary model choices; replace these with the product master when it is available. */
-export const repairModelsByProductGroup: Record<string, string[]> = {
-  Fan: ['Fan Model A', 'Fan Model B', 'Fan Model C'],
-  Geyser: ['Geyser Model A', 'Geyser Model B', 'Geyser Model C'],
-  Switchgear: ['Switchgear Model A', 'Switchgear Model B', 'Switchgear Model C'],
-  Other: ['Other / Not listed'],
-};
+export const repairModelsByProductGroup = masterOptionSeeds['product.model'];
 export { verticalMaster };
 
-const fmegComplaintCategories = [
-  'Not working or not starting',
-  'Noise or vibration',
-  'Heating or overheating',
-  'Leakage',
-  'Physical damage',
-  'Missing parts',
-  'Installation problem',
-  'Dead on arrival',
-  'Other',
-];
+const fmegComplaintCategories = masterOptionSeeds['complaint.fmeg.complaintCategory']['*'];
 
 const verticalsComplaintCategories = [
   'Insulation damage',
@@ -90,6 +76,7 @@ export const repairFields = (category: 'FMEG' | 'Verticals'): Array<FieldDef> =>
     control: 'select',
     required: true,
     options: productGroupOptions,
+    masterOptionKey: 'product.productGroup',
     placeholder: 'Select product group',
     visible: isRepair,
     sideEffects: () => ({ model: '' }),
@@ -108,6 +95,8 @@ export const repairFields = (category: 'FMEG' | 'Verticals'): Array<FieldDef> =>
     control: 'select',
     required: true,
     options: (c) => repairModelsByProductGroup[c.form.productGroup] ?? [],
+    masterOptionKey: 'product.model',
+    masterOptionParent: (c) => c.form.productGroup,
     placeholder: 'Select product group first',
     readOnly: (c) => !c.form.productGroup,
     visible: isRepair,
@@ -133,6 +122,7 @@ export const repairFields = (category: 'FMEG' | 'Verticals'): Array<FieldDef> =>
     control: 'select',
     required: true,
     options: category === 'Verticals' ? verticalsComplaintCategories : fmegComplaintCategories,
+    masterOptionKey: category === 'FMEG' ? 'complaint.fmeg.complaintCategory' : undefined,
     placeholder: 'Select category',
     visible: isRepair,
   },
@@ -176,7 +166,8 @@ export const repairFields = (category: 'FMEG' | 'Verticals'): Array<FieldDef> =>
     id: 'partnerResponse',
     label: 'Partner response',
     control: 'select',
-    options: ['Awaiting', 'Acknowledged', 'Visit scheduled', 'Repaired', 'Replaced', 'Part awaited', 'Rejected (out of warranty)', 'No response'],
+    options: masterOptionSeeds['complaint.partnerResponse']['*'],
+    masterOptionKey: 'complaint.partnerResponse',
     placeholder: 'Select response',
     visible: isRepair,
   },
@@ -207,11 +198,12 @@ export const fmegQueryFields: Array<FieldDef> = [
     label: 'Query type',
     control: 'select',
     required: true,
-    options: ['Product information', 'Where to buy', 'Dealership', 'Warranty policy', 'Installation guidance', 'Feedback or suggestion', 'Complaint about service', 'Other'],
+    options: masterOptionSeeds['enquiry.fmeg.queryType']['*'],
+    masterOptionKey: 'enquiry.fmeg.queryType',
     placeholder: 'Select query type',
     visible: isOtherQuery,
   },
-  { id: 'productGroup', label: 'Product group (optional)', control: 'select', options: productGroupOptions, placeholder: 'Select product group', visible: isOtherQuery },
+  { id: 'productGroup', label: 'Product group (optional)', control: 'select', options: productGroupOptions, masterOptionKey: 'product.productGroup', placeholder: 'Select product group', visible: isOtherQuery },
   { id: 'model', label: 'Model (optional)', control: 'text', visible: isOtherQuery },
 ];
 

@@ -25,11 +25,12 @@ type HelpDeskFormProps = {
   onCreated: (form: HelpDeskFormData, id: string, requester: Requester) => void;
   onCancel: () => void;
   onOpenRequest: () => void;
+  onOpenMasters: () => void;
   onLogout: () => void;
   requester?: Requester; // later: comes from the login / SSO session
 };
 
-export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onLogout, requester = mockRequester }: HelpDeskFormProps) {
+export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onOpenMasters, onLogout, requester = mockRequester }: HelpDeskFormProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const { form: f, update, isMissing: missing, errorFor: err, isRequired, completed, requiredCount, submit: handleSubmit, reset: handleReset } =
     useHelpDeskFormState({ onCreated, requester });
@@ -44,6 +45,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
   const handleSidebarNavigate = (page: WorkspacePage) => {
     if (page === 'dashboard' || page === 'requests') onCancel();
     else if (page === 'request') onOpenRequest();
+    else if (page === 'masters') onOpenMasters();
   };
 
   return (

@@ -42,6 +42,10 @@ export type FieldDef<D = RequestFormData> = {
   label: Maybe<string, D>;
   control: FieldControl;
   options?: Maybe<string[], D>;
+  /** Connects this select to a managed option list. */
+  masterOptionKey?: string;
+  /** Parent selection used for dependent master option lists. */
+  masterOptionParent?: (c: Ctx<D>) => string;
   placeholder?: string;
   span?: 'all' | '2';
   min?: string;

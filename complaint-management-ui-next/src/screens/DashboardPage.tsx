@@ -19,10 +19,11 @@ type DashboardPageProps = {
   onExitWorkspace: () => void;
   onNewRequest: () => void;
   onNewHelpDeskRequest: () => void;
+  onOpenMasters: () => void;
   onSelectRequest: (requestId: string) => void;
 };
 
-export default function DashboardPage({ requests, requestCount, countFlash, isDark, onToggleTheme, onExitWorkspace, onNewRequest, onNewHelpDeskRequest, onSelectRequest }: DashboardPageProps) {
+export default function DashboardPage({ requests, requestCount, countFlash, isDark, onToggleTheme, onExitWorkspace, onNewRequest, onNewHelpDeskRequest, onOpenMasters, onSelectRequest }: DashboardPageProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('All requests');
@@ -30,6 +31,7 @@ export default function DashboardPage({ requests, requestCount, countFlash, isDa
   const handleSidebarNavigate = (page: WorkspacePage) => {
     if (page === 'request') onNewRequest();
     else if (page === 'helpDesk') onNewHelpDeskRequest();
+    else if (page === 'masters') onOpenMasters();
   };
 
   const filtered = useMemo(() => requests.filter((request) => {

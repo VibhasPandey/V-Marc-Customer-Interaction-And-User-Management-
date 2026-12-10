@@ -8,8 +8,10 @@ import type { RequestFormData } from '@/lib/requestForm';
 import { routes } from '@/config/routes';
 import { usePathNavigation } from '@/hooks/usePathNavigation';
 import { useCreatedRequestNotice } from '@/hooks/useCreatedRequestNotice';
+import MastersPage from '@/screens/MastersPage';
+import { MasterOptionsProvider } from '@/hooks/useMasterOptions';
 
-export default function AppRoutes() {
+function AppRouteContent() {
   const { route, navigate } = usePathNavigation();
   const { createdCount, createdId, countFlash, showCreatedRequest } = useCreatedRequestNotice();
   const { isDark, toggleTheme } = useTheme();
@@ -26,11 +28,19 @@ export default function AppRoutes() {
   };
 
   if (route === routes.newRequest) {
-    return <RequestPage requestCount={128 + createdCount} countFlash={countFlash} requests={requests} isDark={isDark} onToggleTheme={toggleTheme} onCreated={handleRequestCreated} onCancel={() => navigate(routes.dashboard)} onOpenHelpDesk={() => navigate(routes.newHelpDeskRequest)} onLogout={() => navigate(routes.home)} />;
+    return <RequestPage requestCount={128 + createdCount} countFlash={countFlash} requests={requests} isDark={isDark} onToggleTheme={toggleTheme} onCreated={handleRequestCreated} onCancel={() => navigate(routes.dashboard)} onOpenHelpDesk={() => navigate(routes.newHelpDeskRequest)} onOpenMasters={() => navigate(routes.masters)} onLogout={() => navigate(routes.home)} />;
   }
 
   if (route === routes.newHelpDeskRequest) {
-    return <HelpDeskForm isDark={isDark} requestCount={128 + createdCount} countFlash={countFlash} onToggleTheme={toggleTheme} onCreated={handleHelpDeskCreated} onCancel={() => navigate(routes.dashboard)} onOpenRequest={() => navigate(routes.newRequest)} onLogout={() => navigate(routes.home)} />;
+    return <HelpDeskForm isDark={isDark} requestCount={128 + createdCount} countFlash={countFlash} onToggleTheme={toggleTheme} onCreated={handleHelpDeskCreated} onCancel={() => navigate(routes.dashboard)} onOpenRequest={() => navigate(routes.newRequest)} onOpenMasters={() => navigate(routes.masters)} onLogout={() => navigate(routes.home)} />;
+  }
+
+  if (route === routes.masters) {
+    return <MastersPage requestCount={128 + createdCount} countFlash={countFlash} isDark={isDark} onToggleTheme={toggleTheme} onNavigate={(page) => {
+      if (page === 'dashboard' || page === 'requests') navigate(routes.dashboard);
+      else if (page === 'request') navigate(routes.newRequest);
+      else if (page === 'helpDesk') navigate(routes.newHelpDeskRequest);
+    }} onLogout={() => navigate(routes.home)} />;
   }
 
   if (route.startsWith('/requests/') && route !== routes.newRequest) {
@@ -48,6 +58,7 @@ export default function AppRoutes() {
         onUpdated={(form, id) => { updateRequest(id, form); navigate(routes.dashboard); }}
         onCancel={() => navigate(routes.dashboard)}
         onOpenHelpDesk={() => navigate(routes.newHelpDeskRequest)}
+        onOpenMasters={() => navigate(routes.masters)}
         onLogout={() => navigate(routes.home)}
         selectedRequest={request}
       />;
@@ -59,7 +70,11 @@ export default function AppRoutes() {
   }
 
   return <>
-    <DashboardPage requests={requests} requestCount={128 + createdCount} countFlash={countFlash} isDark={isDark} onToggleTheme={toggleTheme} onExitWorkspace={() => navigate(routes.home)} onNewRequest={() => navigate(routes.newRequest)} onNewHelpDeskRequest={() => navigate(routes.newHelpDeskRequest)} onSelectRequest={(id) => navigate(routes.requestDetails(id))} />
+    <DashboardPage requests={requests} requestCount={128 + createdCount} countFlash={countFlash} isDark={isDark} onToggleTheme={toggleTheme} onExitWorkspace={() => navigate(routes.home)} onNewRequest={() => navigate(routes.newRequest)} onNewHelpDeskRequest={() => navigate(routes.newHelpDeskRequest)} onOpenMasters={() => navigate(routes.masters)} onSelectRequest={(id) => navigate(routes.requestDetails(id))} />
     {createdId && <div role="status" className={`fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-[10px] bg-qm-text px-4 py-3 text-sm text-qm-card shadow-lg ${countFlash ? 'animate-pulse motion-reduce:animate-none' : ''}`}>Request {createdId} created</div>}
   </>;
+}
+
+export default function AppRoutes() {
+  return <MasterOptionsProvider><AppRouteContent /></MasterOptionsProvider>;
 }
