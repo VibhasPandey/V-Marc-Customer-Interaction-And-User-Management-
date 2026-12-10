@@ -55,10 +55,10 @@ export default function DashboardPage({ requests, requestCount, countFlash, isDa
 
       <main className="min-h-screen transition-[margin] duration-300 motion-reduce:transition-none" style={{ marginLeft: wide ? menuWidth : 0 }}>
         <div className="mx-auto max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-8">
-        <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+        <div className="mb-7 flex flex-col justify-between gap-5 rounded-[20px] border border-qm-blue/20 bg-linear-to-r from-qm-blue-tint via-qm-card to-qm-violet-tint p-5 shadow-md dark:shadow-none sm:flex-row sm:items-end sm:p-6">
           <div><p className="mb-2 text-xs font-medium text-qm-muted">Workspace <span className="mx-1">/</span> Requests</p><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Good morning, HR team <span aria-hidden></span></h1><p className="mt-1.5 text-sm text-qm-muted">Here is what's happening with your requests today.</p></div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={onNewRequest} className="h-11 gap-2 rounded-2xl bg-qm-blue px-4 text-white hover:bg-qm-blue/90"><Plus className="size-4" /> Log a new request</Button>
+            <Button onClick={onNewRequest} className="h-11 gap-2 rounded-2xl bg-qm-blue px-5 font-semibold text-white shadow-md hover:bg-qm-blue/90 dark:text-qm-page"><Plus className="size-4" /> Log a new request</Button>
             <Button onClick={onNewHelpDeskRequest} variant="outline" className="h-11 gap-2 rounded-2xl border-qm-border bg-qm-card px-4 text-qm-text hover:bg-qm-blue-tint"><Headset className="size-4" /> Help Desk request</Button>
           </div>
         </div>
@@ -113,7 +113,7 @@ function Metric({ label, value, note, icon, accent }: { label: string; value: nu
     blue: 'border-qm-blue/20 bg-qm-blue-tint text-qm-blue',
     purple: 'border-qm-violet/20 bg-qm-violet-tint text-qm-violet',
   }[accent];
-  return <Card className={`gap-3 rounded-[20px] border bg-qm-card p-4 ring-qm-border transition-colors hover:border-qm-blue/30 sm:p-5 ${accents}`}><div className="flex items-center justify-between"><p className="text-xs font-semibold text-qm-muted">{label}</p><span className="flex size-11 items-center justify-center rounded-2xl bg-current/10 [&_svg]:size-4">{icon}</span></div><div className="flex items-end justify-between"><p className="text-3xl font-semibold tracking-tight text-qm-text">{value}</p><p className="pb-1 text-[11px] text-qm-muted">{note}</p></div></Card>;
+  return <Card className={`gap-3 rounded-[20px] border border-t-4 bg-qm-card p-4 shadow-md dark:shadow-none ring-qm-border transition-colors hover:border-qm-blue/30 sm:p-5 ${accents}`}><div className="flex items-center justify-between"><p className="text-xs font-semibold text-qm-muted">{label}</p><span className="flex size-11 items-center justify-center rounded-2xl bg-current/15 [&_svg]:size-5">{icon}</span></div><div className="flex items-end justify-between"><p className="text-3xl font-semibold tracking-tight text-qm-text">{value}</p><p className="pb-1 text-[11px] text-qm-muted">{note}</p></div></Card>;
 }
 
 function RequestCard({ request, onClick }: { request: Request; onClick: () => void }) {
@@ -129,3 +129,4 @@ function RequestCard({ request, onClick }: { request: Request; onClick: () => vo
     <div className="flex items-center justify-between border-t border-qm-border pt-2.5"><span className="truncate pr-2 text-[10px] text-qm-muted">To: {request.redirectTo}</span><span className="shrink-0 text-[10px] text-qm-muted">{request.createdLabel}</span></div>
   </Card>;
 }
+

@@ -100,8 +100,8 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.723 0.219 149.579);
-    --primary-foreground: oklch(0.205 0.035 151.5);
+    --primary: var(--qm-blue);
+    --primary-foreground: #FFFFFF;
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
@@ -128,21 +128,21 @@
     --sidebar-ring: oklch(0.708 0 0);
 
     /* Query Management form tokens */
-    --qm-text: #17243B;
-    --qm-muted: #68758B;
-    --qm-page: #F4F7FC;
+    --qm-text: #111B36;
+    --qm-muted: #4C5872;
+    --qm-page: #F1F3FC;
     --qm-card: #FFFFFF;
-    --qm-border: #DCE5F1;
+    --qm-border: #D5DAF0;
     --qm-input: #D8E0EB;
     --qm-placeholder: #9AA6B6;
-    --qm-blue: #2864E8;
-    --qm-blue-tint: #EDF4FF;
+    --qm-blue: #3D4EDB;
+    --qm-blue-tint: #E8ECFF;
     --qm-green: #16A36A;
-    --qm-green-tint: #EAF8F1;
-    --qm-violet: #8055DC;
-    --qm-violet-tint: #F3EFFF;
-    --qm-amber: #D88A1D;
-    --qm-amber-tint: #FFF6E8;
+    --qm-green-tint: #E0F7EC;
+    --qm-violet: #7C3AED;
+    --qm-violet-tint: #F1E9FF;
+    --qm-amber: #C26A08;
+    --qm-amber-tint: #FFF0D9;
     --qm-slate: #64748B;
     --qm-slate-tint: #F1F4F8;
     --qm-error: #D93036;
@@ -214,3 +214,4 @@
     @apply font-sans;
     }
 }
+

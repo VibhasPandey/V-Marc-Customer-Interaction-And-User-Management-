@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Bell, Moon, Search, Sun } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import vMarcLogo from '@/assets/v-marc-india-ltd--600.png';
+import vMarcLogo from '@/assets/v-marc-mark.png';
 
 type WorkspaceHeaderProps = {
   isDark: boolean;
@@ -18,7 +18,7 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
         <div className="relative flex h-full items-center gap-3 px-4 min-[720px]:px-6">
           {backButton}
           <div className="flex min-w-0 shrink-0 items-center gap-3">
-            <img src={vMarcLogo} alt="V-Marc logo" className="size-10 shrink-0 rounded-[10px] object-cover" />
+            <img src={vMarcLogo} alt="V-Marc logo" className="size-10 shrink-0 object-contain min-[1200px]:hidden" />
             <div className="hidden min-w-0 leading-tight min-[900px]:block"><p className="truncate text-sm font-bold">CISM</p><p className="text-[11px] text-qm-muted">Customer Interaction and Service Management</p></div>
           </div>
           {centerContent ?? <form className="mx-auto w-full min-w-0 max-w-[420px] min-[720px]:absolute min-[720px]:left-1/2 min-[720px]:w-[min(420px,38vw)] min-[720px]:-translate-x-1/2" onSubmit={(event) => event.preventDefault()}>
@@ -35,3 +35,4 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
     </>
   );
 }
+
