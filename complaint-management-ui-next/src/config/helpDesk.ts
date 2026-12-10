@@ -4,7 +4,7 @@ export const helpDeskDepartments = ['IT', 'HR', 'Admin', 'Accounts', 'Sales', 'Q
 
 export const helpDeskPriorities = ['Normal', 'High', 'Urgent'];
 
-export const helpDeskAssignees = [
+ export const helpDeskAssignees = [
   { name: 'Aarav Sharma', department: 'IT' },
   { name: 'Ananya Verma', department: 'HR' },
   { name: 'Rohan Gupta', department: 'Admin' },
@@ -12,7 +12,7 @@ export const helpDeskAssignees = [
   { name: 'Vikram Singh', department: 'Sales' },
 ];
 
-export const mockRequester: Requester = {
+ export const mockRequester: Requester = {
   employeeId: 'EMP-1042',
   name: 'Your Name',
   email: 'you@company.com',

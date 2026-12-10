@@ -126,17 +126,17 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
       />
 
       <main className="min-h-screen transition-[margin] duration-300 motion-reduce:transition-none" style={{ marginLeft: wide ? menuWidth : 0 }}>
-        <div className="mx-auto max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-8">
-          <div className="mb-6 flex flex-col justify-between gap-4 border-b border-qm-border pb-5 sm:flex-row sm:items-end">
+        <div className="mx-auto max-w-[1600px] px-5 pb-14 pt-9 sm:px-7 sm:pt-10 lg:px-9">
+          <div className="mb-8 flex flex-col justify-between gap-5 border-b border-qm-border pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-qm-muted">Workspace <span className="mx-1 text-qm-border">/</span> Administration</p>
-              <h1 className="text-[26px] font-semibold tracking-tight sm:text-[30px]">Masters</h1>
-              <p className="mt-1.5 max-w-2xl text-sm text-qm-muted">Manage the dropdown options used across request categories.</p>
+              <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-qm-muted">Workspace <span className="mx-1 text-qm-border">/</span> Administration</p>
+              <h1 className="text-[32px] font-bold tracking-tight sm:text-[36px]">Masters</h1>
+              <p className="mt-2 max-w-2xl text-base leading-6 text-qm-muted">Manage the dropdown options used across request categories.</p>
             </div>
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-qm-border bg-qm-card px-3 py-2 text-xs font-medium text-qm-muted"><ListFilter aria-hidden className="size-3.5 text-qm-blue" /> 3 master lists</span>
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-qm-border bg-qm-card px-4 py-2.5 text-sm font-semibold text-qm-muted"><ListFilter aria-hidden className="size-4 text-qm-blue" /> 3 master lists</span>
           </div>
 
-          <section aria-label="Master areas" className="mb-7 grid items-stretch gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <section aria-label="Master areas" className="mb-9 grid items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
             {masterCatalog.map(({ key, name, description, icon: Icon, accent }) => {
               const active = key === selectedKey;
               return (
@@ -145,14 +145,14 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                   type="button"
                   aria-pressed={active}
                   onClick={() => { setSelectedKey(key); setActiveField(null); }}
-                  className={`flex min-h-[132px] flex-col rounded-2xl border p-4 text-left text-qm-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qm-blue sm:p-5 ${active ? 'border-qm-blue/40 bg-qm-blue-tint/35 shadow-sm' : 'border-qm-border bg-qm-card hover:border-qm-blue/30 hover:bg-qm-blue-tint/15'}`}
+                  className={`flex min-h-[168px] flex-col rounded-[20px] border p-5 text-left text-qm-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qm-blue sm:p-6 ${active ? 'border-qm-blue/40 bg-qm-blue-tint/35 shadow-sm' : 'border-qm-border bg-qm-card hover:border-qm-blue/30 hover:bg-qm-blue-tint/15'}`}
                 >
-                  <span className="mb-3 flex items-center justify-between gap-3">
-                    <span className={`flex size-9 items-center justify-center rounded-xl ${accent}`}><Icon aria-hidden className="size-[18px]" /></span>
-                    <ChevronRight aria-hidden className={`size-4 transition-transform ${active ? 'translate-x-0.5 text-qm-blue' : 'text-qm-muted'}`} />
+                  <span className="mb-4 flex items-center justify-between gap-3">
+                    <span className={`flex size-12 items-center justify-center rounded-2xl ${accent}`}><Icon aria-hidden className="size-5" /></span>
+                    <ChevronRight aria-hidden className={`size-5 transition-transform ${active ? 'translate-x-0.5 text-qm-blue' : 'text-qm-muted'}`} />
                   </span>
-                  <span className="text-[13px] font-semibold">{name}</span>
-                  <span className="mt-1 text-xs leading-[1.45] text-qm-muted">{description}</span>
+                  <span className="text-base font-bold">{name}</span>
+                  <span className="mt-1.5 text-sm leading-5 text-qm-muted">{description}</span>
                 </button>
               );
             })}
@@ -160,25 +160,25 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
 
           <div className={`grid items-start gap-5 ${activeField ? 'xl:grid-cols-[minmax(0,1fr)_minmax(360px,0.92fr)]' : ''}`}>
           <section aria-labelledby="selected-master-title" className="min-w-0">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-qm-border pb-3">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-qm-border pb-4">
               <div>
-                <div className="mb-1.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-qm-muted"><span className={`flex size-6 items-center justify-center rounded-lg ${selectedMaster.accent}`}><SelectedMasterIcon aria-hidden className="size-3.5" /></span>Master fields</div>
-                <h2 id="selected-master-title" className="text-base font-semibold tracking-tight">{selectedMaster.name}</h2>
-                <p className="mt-1 text-xs text-qm-muted">Fields are grouped by the request context where they appear.</p>
+                <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-qm-muted"><span className={`flex size-8 items-center justify-center rounded-xl ${selectedMaster.accent}`}><SelectedMasterIcon aria-hidden className="size-4" /></span>Master fields</div>
+                <h2 id="selected-master-title" className="text-xl font-bold tracking-tight">{selectedMaster.name}</h2>
+                <p className="mt-1.5 text-sm text-qm-muted">Fields are grouped by the request context where they appear.</p>
               </div>
-              <span className="rounded-lg bg-qm-page px-2.5 py-1.5 text-[11px] font-medium text-qm-muted">{selectedMaster.groups.length} contexts</span>
+              <span className="rounded-lg bg-qm-page px-3 py-2 text-sm font-semibold text-qm-muted">{selectedMaster.groups.length} contexts</span>
             </div>
 
-            <div className={`grid items-start gap-3 ${activeField ? 'xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
+            <div className={`grid items-start gap-4 ${activeField ? 'xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
               {selectedMaster.groups.map((group) => (
-                <Card key={`${group.context}-${group.detail}`} className="gap-0 rounded-2xl border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
-                  <div className="border-b border-qm-border px-4 py-3.5">
+                <Card key={`${group.context}-${group.detail}`} className="gap-0 rounded-[20px] border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
+                  <div className="border-b border-qm-border px-5 py-4">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-[13px] font-semibold">{group.context}</h3>
-                      <span className="rounded-md bg-qm-page px-2 py-1 text-[10px] font-medium text-qm-muted">{group.detail}</span>
+                      <h3 className="text-base font-bold">{group.context}</h3>
+                      <span className="rounded-lg bg-qm-page px-2.5 py-1.5 text-xs font-semibold text-qm-muted">{group.detail}</span>
                     </div>
                   </div>
-                  <ul className="divide-y divide-qm-border px-4">
+                  <ul className="divide-y divide-qm-border px-5">
                     {group.fields.map((field) => {
                       const parent = 'parentKey' in field ? field.parentKey : undefined;
                       const count = getOptions(field.optionKey, parent ? getOptions(parent)[0] : undefined).length;
@@ -189,17 +189,17 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
                             type="button"
                             aria-pressed={selected}
                             onClick={() => openField(field, `${group.context} · ${group.detail}`)}
-                            className={`group/field flex min-h-[58px] w-full items-center justify-between gap-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-qm-blue ${selected ? 'text-qm-blue' : 'text-qm-text'}`}
+                            className={`group/field flex min-h-[68px] w-full items-center justify-between gap-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-qm-blue ${selected ? 'text-qm-blue' : 'text-qm-text'}`}
                           >
                             <span className="min-w-0">
-                              <span className="block truncate text-[13px] font-medium">{field.name}</span>
+                              <span className="block truncate text-[15px] font-semibold">{field.name}</span>
                               {'dependsOn' in field && field.dependsOn && (
-                                <span className="mt-1 inline-flex items-center gap-1 text-[10px] text-qm-muted">
-                                  <Link2 aria-hidden className="size-3 text-qm-blue" /> Depends on {field.dependsOn}
+                                <span className="mt-1 inline-flex items-center gap-1.5 text-xs text-qm-muted">
+                                  <Link2 aria-hidden className="size-3.5 text-qm-blue" /> Depends on {field.dependsOn}
                                 </span>
                               )}
                             </span>
-                            <span className="flex shrink-0 items-center gap-2 text-[10px] font-medium text-qm-muted"><span>{count} options</span><span className="text-qm-blue opacity-0 transition-opacity group-hover/field:opacity-100 group-focus-visible/field:opacity-100">Manage</span><ChevronRight aria-hidden className="size-3.5 text-qm-blue" /></span>
+                            <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-qm-muted"><span>{count} options</span><span className="text-qm-blue opacity-0 transition-opacity group-hover/field:opacity-100 group-focus-visible/field:opacity-100">Manage</span><ChevronRight aria-hidden className="size-4 text-qm-blue" /></span>
                           </button>
                         </li>
                       );
@@ -212,61 +212,61 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
 
           {activeField && (
             <aside aria-label={`${activeField.name} option manager`} className="min-w-0 xl:sticky xl:top-20">
-            <Card className="gap-0 rounded-2xl border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-qm-border px-5 py-4 sm:px-6">
+            <Card className="gap-0 rounded-[20px] border border-qm-border bg-qm-card p-0 text-qm-text ring-qm-border">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-qm-border px-5 py-5 sm:px-6">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-qm-blue">{activeField.context}</p>
-                  <h3 className="mt-1 text-base font-semibold">{activeField.name}</h3>
-                  <p className="mt-1 text-xs text-qm-muted">Add, find, or remove options for this request field.</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-qm-blue">{activeField.context}</p>
+                  <h3 className="mt-1.5 text-xl font-bold">{activeField.name}</h3>
+                  <p className="mt-1.5 text-sm text-qm-muted">Add, find, or remove options for this request field.</p>
                 </div>
-                <Button type="button" variant="ghost" size="icon" aria-label="Close option manager" onClick={() => { setActiveField(null); setFeedback(''); }} className="size-10 rounded-xl text-qm-muted hover:bg-qm-blue-tint hover:text-qm-text"><X className="size-4" /></Button>
+                <Button type="button" variant="ghost" size="icon" aria-label="Close option manager" onClick={() => { setActiveField(null); setFeedback(''); }} className="size-11 rounded-xl text-qm-muted hover:bg-qm-blue-tint hover:text-qm-text"><X className="size-5" /></Button>
               </div>
 
-              <div className="grid gap-5 p-4 sm:p-5">
-                <div className="space-y-4">
+              <div className="grid gap-6 p-5 sm:p-6">
+                <div className="space-y-5">
                   {activeField.parentKey && (
                     <label className="block">
-                      <span className="mb-1.5 block text-xs font-semibold">{activeField.parentKey === 'product.productGroup' ? 'Product Group' : activeField.parentKey === 'product.marcomm.item' ? 'Item' : 'Issue Type'}</span>
-                      <select value={activeParent} onChange={(event) => { setActiveParent(event.target.value); setFeedback(''); }} className="h-11 w-full rounded-xl border border-qm-input bg-qm-page px-3 text-sm text-qm-text outline-none focus-visible:border-qm-blue/60 focus-visible:ring-2 focus-visible:ring-qm-blue/20">
+                      <span className="mb-2 block text-sm font-semibold">{activeField.parentKey === 'product.productGroup' ? 'Product Group' : activeField.parentKey === 'product.marcomm.item' ? 'Item' : 'Issue Type'}</span>
+                      <select value={activeParent} onChange={(event) => { setActiveParent(event.target.value); setFeedback(''); }} className="h-12 w-full rounded-xl border border-qm-input bg-qm-page px-3.5 text-sm text-qm-text outline-none focus-visible:border-qm-blue/60 focus-visible:ring-2 focus-visible:ring-qm-blue/20">
                         <option value="" disabled>Select a parent option</option>
                         {parentOptions.map((option) => <option key={option} value={option}>{option}</option>)}
                       </select>
                     </label>
                   )}
 
-                  <form onSubmit={addOption} className="space-y-2">
-                    <label htmlFor="new-master-option" className="block text-xs font-semibold">Add an option</label>
+                  <form onSubmit={addOption} className="space-y-2.5">
+                    <label htmlFor="new-master-option" className="block text-sm font-semibold">Add an option</label>
                     <div className="flex flex-col gap-2 sm:flex-row">
-                      <Input id="new-master-option" value={newOption} onChange={(event) => setNewOption(event.target.value)} placeholder="Enter option name" className="h-11 rounded-xl border-qm-input bg-qm-page text-qm-text placeholder:text-qm-placeholder" />
-                      <Button type="submit" disabled={!newOption.trim() || (!!activeField.parentKey && !activeParent)} className="h-11 gap-2 rounded-xl bg-qm-blue px-4 text-white hover:bg-qm-blue/90"><Plus className="size-4" /> Add</Button>
+                      <Input id="new-master-option" value={newOption} onChange={(event) => setNewOption(event.target.value)} placeholder="Enter option name" className="h-12 rounded-xl border-qm-input bg-qm-page px-3.5 text-sm text-qm-text placeholder:text-qm-placeholder" />
+                      <Button type="submit" disabled={!newOption.trim() || (!!activeField.parentKey && !activeParent)} className="h-12 gap-2 rounded-xl bg-qm-blue px-5 text-sm font-semibold text-white hover:bg-qm-blue/90"><Plus className="size-4" /> Add option</Button>
                     </div>
                   </form>
-                  <div className="flex items-start gap-2 rounded-xl bg-qm-blue-tint/60 px-3 py-2.5 text-[11px] leading-5 text-qm-muted">
-                    <Info aria-hidden className="mt-0.5 size-3.5 shrink-0 text-qm-blue" />
+                  <div className="flex items-start gap-2.5 rounded-xl bg-qm-blue-tint/60 px-4 py-3 text-xs leading-5 text-qm-muted">
+                    <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-qm-blue" />
                     <p>Updates here are reflected in the matching dropdown in New Request.</p>
                   </div>
                 </div>
 
                 <div className="min-w-0">
-                  <div className="mb-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                    <div><h4 className="text-sm font-semibold">Current options</h4><p className="mt-0.5 text-[11px] text-qm-muted">{optionList.length} {optionList.length === 1 ? 'option' : 'options'}</p></div>
+                  <div className="mb-3.5 flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
+                    <div><h4 className="text-base font-bold">Current options</h4><p className="mt-1 text-xs text-qm-muted">{optionList.length} {optionList.length === 1 ? 'option' : 'options'}</p></div>
                     <div className="relative w-full sm:max-w-[260px]">
-                      <Search aria-hidden className="absolute left-3 top-3 size-4 text-qm-muted" />
-                      <Input aria-label={`Search ${activeField.name} options`} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search options" className="h-10 rounded-xl border-qm-input bg-qm-page pl-9 text-sm text-qm-text placeholder:text-qm-placeholder" />
+                      <Search aria-hidden className="absolute left-3.5 top-3.5 size-4 text-qm-muted" />
+                      <Input aria-label={`Search ${activeField.name} options`} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search options" className="h-11 rounded-xl border-qm-input bg-qm-page pl-10 text-sm text-qm-text placeholder:text-qm-placeholder" />
                     </div>
                   </div>
                   <ul className="max-h-[360px] divide-y divide-qm-border overflow-y-auto rounded-xl border border-qm-border">
                     {visibleOptions.map((option) => (
-                      <li key={option} className="flex min-h-12 items-center justify-between gap-3 px-3 py-2.5">
-                        <span className="min-w-0 break-words text-xs font-medium">{option}</span>
-                        <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${option}`} onClick={() => removeOption(option)} className="size-9 shrink-0 rounded-lg text-qm-muted hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"><Trash2 className="size-4" /></Button>
+                      <li key={option} className="flex min-h-14 items-center justify-between gap-3 px-4 py-3">
+                        <span className="min-w-0 break-words text-sm font-medium">{option}</span>
+                        <Button type="button" variant="ghost" size="icon" aria-label={`Remove ${option}`} onClick={() => removeOption(option)} className="size-10 shrink-0 rounded-lg text-qm-muted hover:bg-rose-50 hover:text-rose-700 dark:hover:bg-rose-950/40 dark:hover:text-rose-300"><Trash2 className="size-4" /></Button>
                       </li>
                     ))}
-                    {visibleOptions.length === 0 && <li className="px-4 py-8 text-center text-xs text-qm-muted">{optionList.length ? 'No matching options.' : 'No options for this selection yet. Add one to get started.'}</li>}
+                    {visibleOptions.length === 0 && <li className="px-4 py-10 text-center text-sm text-qm-muted">{optionList.length ? 'No matching options.' : 'No options for this selection yet. Add one to get started.'}</li>}
                   </ul>
                 </div>
               </div>
-              {feedback && <p role="status" className="border-t border-qm-border px-4 py-3 text-xs font-medium text-qm-blue sm:px-5">{feedback}</p>}
+              {feedback && <p role="status" className="border-t border-qm-border px-5 py-4 text-sm font-semibold text-qm-blue sm:px-6">{feedback}</p>}
             </Card>
             </aside>
           )}
