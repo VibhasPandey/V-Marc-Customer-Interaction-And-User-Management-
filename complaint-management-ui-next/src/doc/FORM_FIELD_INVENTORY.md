@@ -99,6 +99,7 @@ Shown when category is `FMEG` or `Verticals`. Request path is a button group wit
 | Pincode `pincode` | Text, digits only, max 6 | * for repair/replacement |
 | PNA 1 `pna1` | Text | * for repair/replacement |
 | Purchase date `purchaseDate` | Date | * for repair/replacement |
+| Proof of purchase `invoiceNo` | Dropdown: `Invoice copy`, `Warranty card`, `Dealer bill`, `Payment receipt`, `Other` | * when warranty status is `Unknown`; managed in Complaint Master |
 | Warranty end date `warrantyEndDate` | Date | * for repair/replacement |
 | Warranty status `warrantyStatus` | Text | Read-only; default `Unknown` |
 | Invoice number `invoiceNo` | Text | * when warranty status is `Unknown` |

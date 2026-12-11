@@ -22,7 +22,7 @@ type HelpDeskFormProps = {
   requestCount: number;
   countFlash: boolean;
   onToggleTheme: () => void;
-  onCreated: (form: HelpDeskFormData, id: string, requester: Requester) => void;
+  onCreated: (form: HelpDeskFormData, id: string, requester: Requester) => void | Promise<void>;
   onCancel: () => void;
   onOpenRequest: () => void;
   onOpenMasters: () => void;
@@ -32,7 +32,7 @@ type HelpDeskFormProps = {
 
 export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onOpenMasters, onLogout, requester = mockRequester }: HelpDeskFormProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
-  const { form: f, update, isMissing: missing, errorFor: err, isRequired, completed, requiredCount, submit: handleSubmit, reset: handleReset } =
+  const { form: f, update, isMissing: missing, errorFor: err, isRequired, completed, requiredCount, submitError, submit: handleSubmit, reset: handleReset } =
     useHelpDeskFormState({ onCreated, requester });
   const requestApi: FieldApi<HelpDeskFormData> = { form: f, update, errorFor: err, isRequired };
 
@@ -67,6 +67,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
       </div>
 
       <form onSubmit={handleSubmit} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
+        {submitError && <p role="alert" className="mx-auto w-full max-w-[1600px] px-4 pb-3 text-sm font-semibold text-red-700">{submitError}</p>}
         <div className={cx('mx-auto w-full max-w-[1600px] flex-1 pb-8', pageGutter)}>
           <div className="grid items-start gap-5 min-[1200px]:grid-cols-[minmax(0,1fr)_285px]">
             <div className="min-w-0 space-y-4">

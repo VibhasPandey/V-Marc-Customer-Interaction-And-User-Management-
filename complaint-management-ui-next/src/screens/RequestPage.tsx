@@ -12,7 +12,7 @@ import type { Request } from '@/types/requests';
 type RequestPageProps = {
   requestCount: number; countFlash: boolean; isDark: boolean;
   requests: Request[];
-  onToggleTheme: () => void; onCreated: (form: RequestFormData, id: string) => void; onUpdated?: (form: RequestFormData, id: string) => void; onCancel: () => void; onOpenHelpDesk: () => void; onOpenMasters: () => void; onLogout: () => void;
+  onToggleTheme: () => void; onCreated: (form: RequestFormData, id: string) => void | Promise<void>; onUpdated?: (form: RequestFormData, id: string) => void | Promise<void>; onCancel: () => void; onOpenHelpDesk: () => void; onOpenMasters: () => void; onLogout: () => void;
   selectedRequest?: Request;
 };
 
@@ -50,8 +50,8 @@ export default function RequestPage({ requestCount, countFlash, isDark, requests
     else showMessage(selectedRequest ? 'You are already viewing this request.' : 'You are already on the new request form.');
   };
   const handleSubmit = (form: RequestFormData, id: string) => {
-    if (selectedRequest) onUpdated?.(form, id);
-    else onCreated(form, id);
+    if (selectedRequest) return onUpdated?.(form, id);
+    return onCreated(form, id);
   };
   const editing = !!selectedRequest;
 

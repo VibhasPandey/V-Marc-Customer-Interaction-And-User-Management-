@@ -1,12 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { masterOptionSeeds } from '@/data/masterOptionSeeds';
+import { fetchMasterOptions, saveMasterOptions, type MasterOptionMap } from '@/lib/apiClient';
 
-const STORAGE_KEY = 'cism.master-options.v1';
-type OptionOverrides = Record<string, Record<string, string[]>>;
+type OptionOverrides = MasterOptionMap;
 
 type MasterOptionsApi = {
   getOptions: (key: string, parent?: string, fallback?: string[]) => string[];
-  setOptions: (key: string, options: string[], parent?: string) => void;
+  setOptions: (key: string, options: string[], parent?: string) => Promise<void>;
 };
 
 const MasterOptionsContext = createContext<MasterOptionsApi | null>(null);
@@ -34,16 +34,31 @@ function parseOverrides(value: string | null): OptionOverrides {
 
 export function MasterOptionsProvider({ children }: { children: ReactNode }) {
   const [overrides, setOverrides] = useState<OptionOverrides>({});
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setOverrides(parseOverrides(window.localStorage.getItem(STORAGE_KEY)));
-    setReady(true);
+    let active = true;
+    const savedLocalOptions = parseOverrides(window.localStorage.getItem('cism.master-options.v1'));
+    fetchMasterOptions().then(async (savedDatabaseOptions) => {
+      const merged = { ...savedDatabaseOptions };
+      for (const [key, scopes] of Object.entries(savedLocalOptions)) {
+        for (const [scope, options] of Object.entries(scopes)) {
+          if (merged[key]?.[scope] !== undefined) continue;
+          await saveMasterOptions(key, options, scope === '*' ? undefined : scope);
+          merged[key] = { ...merged[key], [scope]: options };
+        }
+      }
+      if (active) {
+        setOverrides(merged);
+        window.localStorage.removeItem('cism.master-options.v1');
+      }
+    }).catch((error) => {
+      console.error('Could not load master options from the API.', error);
+      if (active) {
+        setOverrides(savedLocalOptions);
+      }
+    });
+    return () => { active = false; };
   }, []);
-
-  useEffect(() => {
-    if (ready) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
-  }, [overrides, ready]);
 
   const value = useMemo<MasterOptionsApi>(() => ({
     getOptions: (key, parent, fallback = []) => {
@@ -52,8 +67,9 @@ export function MasterOptionsProvider({ children }: { children: ReactNode }) {
       const scope = parent || '*';
       return scopes?.[scope] ?? (parent ? scopes?.['*'] : undefined) ?? seededScopes?.[scope] ?? (parent ? seededScopes?.['*'] : undefined) ?? fallback;
     },
-    setOptions: (key, options, parent) => {
+    setOptions: async (key, options, parent) => {
       const scope = parent || '*';
+      await saveMasterOptions(key, options, parent);
       setOverrides((current) => ({
         ...current,
         [key]: { ...current[key], [scope]: [...options] },

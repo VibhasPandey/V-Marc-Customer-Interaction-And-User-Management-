@@ -9,6 +9,9 @@ export const masterOptionSeeds: Record<string, Record<string, string[]>> = {
     Switchgear: ['Switchgear Model A', 'Switchgear Model B', 'Switchgear Model C'],
     Other: ['Other / Not listed'],
   },
+  'complaint.proofOfPurchase': {
+    '*': ['Invoice copy', 'Warranty card', 'Dealer bill', 'Payment receipt', 'Other'],
+  },
   'product.marcomm.item': {
     '*': ['Banner', 'Hoarding', 'Wall painting', 'Branding or POP material', 'Catalogue', 'Other'],
   },

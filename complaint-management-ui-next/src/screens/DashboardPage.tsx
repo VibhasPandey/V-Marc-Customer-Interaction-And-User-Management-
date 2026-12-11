@@ -24,6 +24,7 @@ import type { Request } from '@/types/requests';
 
 type DashboardPageProps = {
   requests: Request[];
+  dataError?: string;
   requestCount: number;
   countFlash: boolean;
   isDark: boolean;
@@ -37,6 +38,7 @@ type DashboardPageProps = {
 
 export default function DashboardPage({
   requests,
+  dataError,
   requestCount,
   countFlash,
   isDark,
@@ -104,6 +106,7 @@ export default function DashboardPage({
         style={{ marginLeft: wide ? menuWidth : 0 }}
       >
         <div className="w-full p-4 sm:px-7 sm:pt-7 lg:px-9">
+          {dataError && <p role="alert" className="mb-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">{dataError}</p>}
           <div className="mb-6 flex flex-col justify-between gap-4 rounded-[20px] border border-qm-blue/20 bg-linear-to-r from-qm-blue-tint via-qm-card to-qm-violet-tint p-2 shadow-md dark:shadow-none sm:flex-row sm:items-center sm:px-6 sm:py-5">
             <div>
               {/* <p className="mb-1 text-xs font-semibold text-qm-muted">Workspace <span className="mx-1">/</span> Requests</p> */}

@@ -9,5 +9,5 @@ export const requestInformationFields: Array<FieldDef> = [
   { id: 'openDate', label: 'Open date and time', control: 'datetime-local' },
   { id: 'createdBy', label: 'Created by', control: 'text' },
   { id: 'ticketStatus', label: 'Initial status', control: 'text', readOnly: true, fixedValue: 'Open' },
-  { id: 'sourceRef', label: 'Call or chat reference', control: 'text', readOnly: true },
+  
 ];

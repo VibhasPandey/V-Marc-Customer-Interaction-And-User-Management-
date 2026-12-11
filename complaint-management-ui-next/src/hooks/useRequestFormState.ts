@@ -14,7 +14,7 @@ import { confirmReset, focusFirstInvalid } from '@/lib/formUtils';
 
 type UseRequestFormStateOptions = {
   formType: FormType;
-  onCreated: (form: RequestFormData, id: string) => void;
+  onCreated: (form: RequestFormData, id: string) => void | Promise<void>;
   initialValues?: RequestFormData;
   editMode?: boolean;
 };
@@ -35,6 +35,7 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
   const [formData, setFormData] = useState(() => initialValues ?? makeInitial());
   const [showErrors, setShowErrors] = useState(false);
   const [phoneTouched, setPhoneTouched] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const update = (patch: Partial<RequestFormData>) => {
     setFormData((previous) => ({ ...previous, ...patch }));
@@ -66,11 +67,15 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
     setPhoneTouched(false);
   };
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     setShowErrors(true);
+    setSubmitError('');
     if (editMode) {
-      if (!hasErrors) onCreated(formData, formData.requestId || createRequestId());
+      if (!hasErrors) {
+        try { await onCreated(formData, formData.requestId || createRequestId()); }
+        catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not save the request.'); }
+      }
       return;
     }
     setPhoneTouched(true);
@@ -85,7 +90,8 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
 
     const newId = formData.requestId || createRequestId();
 
-    onCreated(formData, newId);
+    try { await onCreated(formData, newId); }
+    catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not save the request.'); }
   };
 
   return {
@@ -98,6 +104,7 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
     missing,
     requiredKeys,
     hasErrors,
+    submitError,
     errorFor,
     reset,
     submit,

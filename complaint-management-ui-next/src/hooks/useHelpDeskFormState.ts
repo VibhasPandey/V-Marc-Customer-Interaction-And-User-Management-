@@ -21,7 +21,7 @@ const requiredKeys = ['department', 'priority', 'summary', 'description'] as con
 type RequiredKey = (typeof requiredKeys)[number];
 
 type UseHelpDeskFormStateOptions = {
-  onCreated: (form: HelpDeskFormData, id: string, requester: Requester) => void;
+  onCreated: (form: HelpDeskFormData, id: string, requester: Requester) => void | Promise<void>;
   requester: Requester;
 };
 
@@ -41,6 +41,7 @@ const makeInitial = (): HelpDeskFormData => ({
 export function useHelpDeskFormState({ onCreated, requester }: UseHelpDeskFormStateOptions) {
   const [form, setForm] = useState(makeInitial);
   const [showErrors, setShowErrors] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const update = (patch: Partial<HelpDeskFormData>) => {
     setForm((previous) => ({ ...previous, ...patch }));
@@ -52,15 +53,17 @@ export function useHelpDeskFormState({ onCreated, requester }: UseHelpDeskFormSt
     showErrors && isRequired(key) && !form[key].trim() ? 'This field is required' : '';
   const completed = requiredKeys.filter((key) => !isMissing(key)).length;
 
-  const submit = (event: FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     setShowErrors(true);
+    setSubmitError('');
     if (completed < requiredKeys.length) {
       const firstMissing = requiredKeys.find(isMissing);
       focusFirstInvalid(firstMissing);
       return;
     }
-    onCreated(form, form.ticketId, requester);
+    try { await onCreated(form, form.ticketId, requester); }
+    catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not save the Help Desk ticket.'); }
   };
 
   const reset = () => {
@@ -71,5 +74,5 @@ export function useHelpDeskFormState({ onCreated, requester }: UseHelpDeskFormSt
     setShowErrors(false);
   };
 
-  return { form, update, showErrors, isMissing, errorFor, isRequired, completed, requiredCount: requiredKeys.length, submit, reset };
+  return { form, update, showErrors, submitError, isMissing, errorFor, isRequired, completed, requiredCount: requiredKeys.length, submit, reset };
 }

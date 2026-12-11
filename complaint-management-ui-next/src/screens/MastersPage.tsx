@@ -37,7 +37,7 @@ const masterCatalog = [
     icon: ClipboardList,
     accent: 'bg-qm-amber-tint text-qm-amber',
     groups: [
-      { context: 'FMEG', detail: 'Repair / Replacement', fields: [{ name: 'Complaint Category', optionKey: 'complaint.fmeg.complaintCategory' }, { name: 'Partner Response', optionKey: 'complaint.partnerResponse' }] },
+      { context: 'FMEG', detail: 'Repair / Replacement', fields: [{ name: 'Complaint Category', optionKey: 'complaint.fmeg.complaintCategory' }, { name: 'Partner Response', optionKey: 'complaint.partnerResponse' }, { name: 'Proof of Purchase', optionKey: 'complaint.proofOfPurchase' }] },
       { context: 'Marcomm', detail: 'Complaint', fields: [{ name: 'Issue Type', optionKey: 'complaint.marcomm.issueType', dependsOn: 'Item', parentKey: 'product.marcomm.item' }] },
       { context: 'Coupon', detail: 'All request types', fields: [{ name: 'Issue Type', optionKey: 'complaint.coupon.issueType' }, { name: 'Relevant Solutions', optionKey: 'complaint.coupon.relevantSolution', dependsOn: 'Issue Type', parentKey: 'complaint.coupon.issueType' }, { name: 'KYC status shown in app', optionKey: 'complaint.coupon.kycStatus' }] },
     ],
@@ -83,7 +83,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
     setFeedback('');
   };
 
-  const addOption = (event: FormEvent<HTMLFormElement>) => {
+  const addOption = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!activeField) return;
     const value = newOption.trim();
@@ -92,14 +92,24 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
       setFeedback('That option already exists.');
       return;
     }
-    setOptions(activeField.key, [...optionList, value], activeField.parentKey ? activeParent : undefined);
+    try {
+      await setOptions(activeField.key, [...optionList, value], activeField.parentKey ? activeParent : undefined);
+    } catch (error) {
+      setFeedback(error instanceof Error ? error.message : 'Could not save this option.');
+      return;
+    }
     setNewOption('');
     setFeedback(`Added “${value}”.`);
   };
 
-  const removeOption = (value: string) => {
+  const removeOption = async (value: string) => {
     if (!activeField) return;
-    setOptions(activeField.key, optionList.filter((option) => option !== value), activeField.parentKey ? activeParent : undefined);
+    try {
+      await setOptions(activeField.key, optionList.filter((option) => option !== value), activeField.parentKey ? activeParent : undefined);
+    } catch (error) {
+      setFeedback(error instanceof Error ? error.message : 'Could not save this change.');
+      return;
+    }
     setFeedback(`Removed “${value}”.`);
   };
 

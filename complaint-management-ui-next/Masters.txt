@@ -7,6 +7,7 @@ Product Master
 Complaint Master
   Complaint Category 
   Partner Response 
+  Proof of Purchase
   Issue Type 
   Relevant Solutions 
   Kyc status shown in app 
