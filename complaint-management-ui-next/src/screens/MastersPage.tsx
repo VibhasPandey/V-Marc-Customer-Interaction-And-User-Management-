@@ -16,6 +16,7 @@ type MastersPageProps = {
   onToggleTheme: () => void;
   onNavigate: (page: WorkspacePage) => void;
   onLogout: () => void;
+  onSearchRequest: (query: string) => boolean;
 };
 
 const masterCatalog = [
@@ -58,7 +59,7 @@ const masterCatalog = [
   },
 ] as const;
 
-export default function MastersPage({ requestCount, countFlash, isDark, onToggleTheme, onNavigate, onLogout }: MastersPageProps) {
+export default function MastersPage({ requestCount, countFlash, isDark, onToggleTheme, onNavigate, onLogout, onSearchRequest }: MastersPageProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const { getOptions, setOptions } = useMasterOptions();
   const [selectedKey, setSelectedKey] = useState<(typeof masterCatalog)[number]['key']>('product');
@@ -119,6 +120,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={() => onNavigate('dashboard')} label="Back to dashboard" />}
+        onSearchRequest={onSearchRequest}
       />
 
       <WorkspaceSidebar

@@ -25,7 +25,7 @@ function getInfoValue(definition: FieldDef, form: RequestFormData) {
   if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) {
     return new Date(value).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
   }
-  return value || '\u2014';
+  return value || (definition.id === 'requestId' ? 'Generating...' : '\u2014');
 }
 
 export default function RequestInformationBand({ heading, completed, total, showProgress = true }: RequestInformationBandProps) {

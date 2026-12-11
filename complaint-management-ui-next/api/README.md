@@ -13,6 +13,7 @@ The connection uses SQL Server username/password authentication. `DB_ENCRYPT` an
 - `db/connection.ts` creates and reuses the SQL Server connection pool.
 - `db/initialize.ts` creates the schema once per server process.
 - `services/requests.ts` lists, creates, and updates request records.
+- `services/generateID.ts` allocates sequential, financial-year request IDs in SQL Server (`1` for complaint, `2` for enquiry).
 - `services/helpDesk.ts` lists and creates Help Desk tickets.
 - `services/masterOptions.ts` reads and saves dropdown option sets.
 - `http.ts` handles JSON payload parsing and API errors.
@@ -22,6 +23,7 @@ Request form data and Help Desk ticket details are stored as JSON payloads besid
 ## API routes
 
 - `GET /api/requests`, `POST /api/requests`, `PUT /api/requests/:id`
+- `POST /api/requests/next-id` with `{ "type": "complaint" | "enquiry" }`
 - `GET /api/help-desk`, `POST /api/help-desk`
 - `GET /api/masters/options`, `PUT /api/masters/options`
 

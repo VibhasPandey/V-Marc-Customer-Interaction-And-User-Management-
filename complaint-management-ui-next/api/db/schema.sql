@@ -29,3 +29,14 @@ BEGIN
     CONSTRAINT PK_MasterOptionSets PRIMARY KEY (MasterKey, ParentOption)
   );
 END;
+
+IF OBJECT_ID(N'dbo.RequestIdSequences', N'U') IS NULL
+BEGIN
+  CREATE TABLE dbo.RequestIdSequences (
+    FinancialYear CHAR(7) NOT NULL,
+    RequestType CHAR(1) NOT NULL,
+    LastNumber INT NOT NULL,
+    CONSTRAINT PK_RequestIdSequences PRIMARY KEY (FinancialYear, RequestType),
+    CONSTRAINT CK_RequestIdSequences_Type CHECK (RequestType IN ('1', '2'))
+  );
+END;

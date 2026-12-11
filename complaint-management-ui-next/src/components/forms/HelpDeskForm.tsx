@@ -27,10 +27,11 @@ type HelpDeskFormProps = {
   onOpenRequest: () => void;
   onOpenMasters: () => void;
   onLogout: () => void;
+  onSearchRequest: (query: string) => boolean;
   requester?: Requester; // later: comes from the login / SSO session
 };
 
-export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onOpenMasters, onLogout, requester = mockRequester }: HelpDeskFormProps) {
+export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onOpenMasters, onLogout, onSearchRequest, requester = mockRequester }: HelpDeskFormProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const { form: f, update, isMissing: missing, errorFor: err, isRequired, completed, requiredCount, submitError, submit: handleSubmit, reset: handleReset } =
     useHelpDeskFormState({ onCreated, requester });
@@ -54,6 +55,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={onCancel} label="Back to dashboard" />}
+        onSearchRequest={onSearchRequest}
       />
 
       <WorkspaceSidebar wide={wide} expanded={expanded} drawerOpen={drawerOpen} setExpanded={setExpanded} setDrawerOpen={setDrawerOpen} menuWidth={menuWidth} requestCount={requestCount} countFlash={countFlash} activePage="helpDesk" onNavigate={handleSidebarNavigate} onLogout={onLogout} />

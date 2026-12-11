@@ -1,7 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   addHoursLocal,
-  createRequestId,
   getMissingFields,
   getPhoneError,
   getRequiredFields,
@@ -10,6 +9,7 @@ import {
   type FormType,
   type RequestFormData,
 } from '@/lib/requestForm';
+import { ApiRequestError, generateRequestId } from '@/lib/apiClient';
 import { confirmReset, focusFirstInvalid } from '@/lib/formUtils';
 
 type UseRequestFormStateOptions = {
@@ -23,7 +23,7 @@ const makeInitial = (): RequestFormData => {
   const now = localDateTimeNow();
   return {
     ...initialForm,
-    requestId: createRequestId(),
+    requestId: '',
     openDate: now,
     sentToPartnerAt: now,
     complaintDate: now.slice(0, 10),
@@ -36,9 +36,35 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
   const [showErrors, setShowErrors] = useState(false);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [idRefreshToken, setIdRefreshToken] = useState(0);
+  const idGenerationRef = useRef<{ key: string; promise: ReturnType<typeof generateRequestId> } | null>(null);
+
+  useEffect(() => {
+    if (editMode || initialValues) return;
+    let active = true;
+    const type = formData.nature === 'Enquiry' ? 'enquiry' : 'complaint';
+    const key = `${type}:${idRefreshToken}`;
+    if (idGenerationRef.current?.key !== key) {
+      idGenerationRef.current = { key, promise: generateRequestId(type) };
+    }
+    const generation = idGenerationRef.current;
+    if (!generation) return;
+    setSubmitError('');
+    setFormData((previous) => ({ ...previous, requestId: '' }));
+    generation.promise.then(({ requestId }) => {
+      if (active) setFormData((previous) => ({ ...previous, requestId }));
+    }).catch((error) => {
+      if (active) setSubmitError(error instanceof Error ? error.message : 'Could not generate a Request ID.');
+    });
+    return () => { active = false; };
+  }, [editMode, initialValues, idRefreshToken, formData.nature]);
 
   const update = (patch: Partial<RequestFormData>) => {
-    setFormData((previous) => ({ ...previous, ...patch }));
+    setFormData((previous) => ({
+      ...previous,
+      ...patch,
+      ...(patch.nature !== undefined && patch.nature !== previous.nature ? { requestId: '' } : {}),
+    }));
   };
 
   const phoneError = getPhoneError(formData.contactNumber);
@@ -60,21 +86,35 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
       ? (key === 'ticketStatus' ? !formData.ticketStatus : key === 'pendingAssignee' && formData.ticketStatus === 'Pending At' && !formData.pendingAssignee.trim())
       : missing[key]) ? 'This field is required' : '';
 
+  const reportSubmitError = (error: unknown) => {
+    if (error instanceof ApiRequestError && error.requestId) {
+      setFormData((previous) => ({ ...previous, requestId: error.requestId! }));
+      setSubmitError(error.message);
+      return;
+    }
+    setSubmitError(error instanceof Error ? error.message : 'Could not save the request.');
+  };
+
   const reset = () => {
     if (!confirmReset(isDirty)) return;
     setFormData(makeInitial());
     setShowErrors(false);
     setPhoneTouched(false);
+    setIdRefreshToken((value) => value + 1);
   };
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setShowErrors(true);
     setSubmitError('');
+    if (!formData.requestId) {
+      setSubmitError('A Request ID is not available yet. Check the database connection and try again.');
+      return;
+    }
     if (editMode) {
       if (!hasErrors) {
-        try { await onCreated(formData, formData.requestId || createRequestId()); }
-        catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not save the request.'); }
+        try { await onCreated(formData, formData.requestId); }
+        catch (error) { reportSubmitError(error); }
       }
       return;
     }
@@ -88,10 +128,10 @@ export function useRequestFormState({ formType, onCreated, initialValues, editMo
       return;
     }
 
-    const newId = formData.requestId || createRequestId();
+    const newId = formData.requestId;
 
     try { await onCreated(formData, newId); }
-    catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not save the request.'); }
+    catch (error) { reportSubmitError(error); }
   };
 
   return {

@@ -34,6 +34,7 @@ type DashboardPageProps = {
   onNewHelpDeskRequest: () => void;
   onOpenMasters: () => void;
   onSelectRequest: (requestId: string) => void;
+  onSearchRequest: (query: string) => boolean;
 };
 
 export default function DashboardPage({
@@ -48,6 +49,7 @@ export default function DashboardPage({
   onNewHelpDeskRequest,
   onOpenMasters,
   onSelectRequest,
+  onSearchRequest,
 }: DashboardPageProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const [query, setQuery] = useState('');
@@ -85,6 +87,7 @@ export default function DashboardPage({
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={onExitWorkspace} label="Back to workspace entry" />}
+        onSearchRequest={onSearchRequest}
       />
 
       <WorkspaceSidebar
@@ -122,13 +125,13 @@ export default function DashboardPage({
               >
                 <Plus className="size-4" /> Log a new request
               </Button>
-              <Button
+              {/* <Button
                 onClick={onNewHelpDeskRequest}
                 variant="outline"
                 className="h-10 gap-2 rounded-xl border-qm-border bg-qm-card px-4 text-sm font-semibold text-qm-text hover:bg-qm-blue-tint"
               >
                 <Headset className="size-4" /> Help Desk request
-              </Button>
+              </Button> */}
             </div>
           </div>
 

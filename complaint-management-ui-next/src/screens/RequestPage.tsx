@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
 import BackButton from '@/components/BackButton';
 import WorkspaceHeader from '@/components/WorkspaceHeader';
 import RequestForm from '@/components/forms/RequestForm';
@@ -12,7 +10,7 @@ import type { Request } from '@/types/requests';
 type RequestPageProps = {
   requestCount: number; countFlash: boolean; isDark: boolean;
   requests: Request[];
-  onToggleTheme: () => void; onCreated: (form: RequestFormData, id: string) => void | Promise<void>; onUpdated?: (form: RequestFormData, id: string) => void | Promise<void>; onCancel: () => void; onOpenHelpDesk: () => void; onOpenMasters: () => void; onLogout: () => void;
+  onToggleTheme: () => void; onCreated: (form: RequestFormData, id: string) => void | Promise<void>; onUpdated?: (form: RequestFormData, id: string) => void | Promise<void>; onCancel: () => void; onOpenHelpDesk: () => void; onOpenMasters: () => void; onLogout: () => void; onSearchRequest: (query: string) => boolean;
   selectedRequest?: Request;
 };
 
@@ -32,7 +30,7 @@ function makeInitialValues(request: Request): RequestFormData {
   };
 }
 
-export default function RequestPage({ requestCount, countFlash, isDark, requests, onToggleTheme, onCreated, onUpdated, onCancel, onOpenHelpDesk, onOpenMasters, onLogout, selectedRequest }: RequestPageProps) {
+export default function RequestPage({ requestCount, countFlash, isDark, requests, onToggleTheme, onCreated, onUpdated, onCancel, onOpenHelpDesk, onOpenMasters, onLogout, onSearchRequest, selectedRequest }: RequestPageProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const [message, setMessage] = useState('');
   const [messageTimer, setMessageTimer] = useState<ReturnType<typeof setTimeout>>();
@@ -61,9 +59,7 @@ export default function RequestPage({ requestCount, countFlash, isDark, requests
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={onCancel} label="Back to requests" />}
-        centerContent={<form className="mx-auto w-full min-w-0 max-w-[420px] min-[720px]:absolute min-[720px]:left-1/2 min-[720px]:w-[min(420px,38vw)] min-[720px]:-translate-x-1/2" onSubmit={(event) => { event.preventDefault(); showMessage('Search is a placeholder in this preview.'); }}>
-          <div className="relative"><Search aria-hidden className="absolute left-4 top-3 size-4 text-qm-placeholder" /><Input aria-label="Search" placeholder="Search" className="h-10 rounded-full border-qm-input bg-qm-page pl-[42px] focus-visible:border-qm-blue/60 focus-visible:ring-[3px] focus-visible:ring-qm-blue/20 focus-visible:bg-qm-card" /></div>
-        </form>}
+        onSearchRequest={onSearchRequest}
       />
 
       <WorkspaceSidebar wide={wide} expanded={expanded} drawerOpen={drawerOpen} setExpanded={setExpanded} setDrawerOpen={setDrawerOpen} menuWidth={menuWidth} requestCount={requestCount} countFlash={countFlash} activePage="request" onNavigate={handleSidebarNavigate} onLogout={onLogout} />
