@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { Dispatch, SetStateAction } from 'react';
-import { ChevronLeft, ChevronRight, Grid2X2, List, LogOut, Menu, Plus, Settings2, Ticket, X } from 'lucide-react';
+import { Grid2X2, List, LogOut, Menu, Plus, Settings2, Ticket, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import vMarcLogo from '@/assets/v-marc-logo-full.png';
 import vMarcMark from '@/assets/v-marc-mark.png';
@@ -35,14 +35,12 @@ export default function WorkspaceSidebar({ wide, expanded, drawerOpen, setExpand
 
   return <>
     {!wide && drawerOpen && <button aria-label="Close navigation" onClick={closeDrawer} className="fixed inset-0 z-40 bg-black/30" />}
-    <aside aria-label="Main navigation" aria-hidden={!wide && !drawerOpen} inert={!wide && !drawerOpen} className={`fixed bottom-0 top-16 z-40 flex flex-col border-r border-qm-border bg-qm-card transition-[width,transform] duration-300 motion-reduce:transition-none ${wide ? 'left-0' : 'left-0 shadow-xl'} ${wide || drawerOpen ? 'translate-x-0' : '-translate-x-full'}`} style={{ width: menuWidth, maxWidth: wide ? undefined : 'calc(100vw - 48px)' }}>
+    <aside aria-label="Main navigation" aria-hidden={!wide && !drawerOpen} inert={!wide && !drawerOpen} onMouseEnter={() => { if (wide) setExpanded(true); }} onMouseLeave={() => { if (wide) setExpanded(false); }} className={`fixed bottom-0 top-16 z-40 flex flex-col border-r border-qm-border bg-qm-card transition-[width,transform] duration-300 motion-reduce:transition-none ${wide ? 'left-0' : 'left-0 shadow-xl'} ${wide || drawerOpen ? 'translate-x-0' : '-translate-x-full'}`} style={{ width: menuWidth, maxWidth: wide ? undefined : 'calc(100vw - 48px)' }}>
       <div className={`relative flex shrink-0 items-center justify-center border-b border-qm-border ${expanded || !wide ? 'h-24 px-12' : 'flex-col gap-2 py-3'}`}>
         {expanded || !wide
           ? <img src={vMarcLogo} alt="V-Marc logo" className="h-[72px] w-auto max-w-full object-contain dark:rounded-lg dark:bg-white dark:p-1.5" />
           : <img src={vMarcMark} alt="V-Marc logo" className="size-9 object-contain" />}
-        <Button variant="outline" size="icon" aria-label={wide ? (expanded ? 'Collapse sidebar' : 'Expand sidebar') : 'Close sidebar'} aria-expanded={wide ? expanded : drawerOpen} onClick={() => wide ? setExpanded((value) => !value) : closeDrawer()} className={`${expanded || !wide ? 'absolute right-2 top-2 size-8' : 'size-9'} rounded-lg border-qm-border bg-qm-card text-qm-text hover:bg-qm-blue-tint`}>
-          {wide ? (expanded ? <ChevronLeft /> : <ChevronRight />) : <X />}
-        </Button>
+        {!wide && <Button variant="outline" size="icon" aria-label="Close sidebar" aria-expanded={drawerOpen} onClick={closeDrawer} className="absolute right-2 top-2 size-8 rounded-lg border-qm-border bg-qm-card text-qm-text hover:bg-qm-blue-tint"><X /></Button>}
       </div>
       <nav className="flex-1 space-y-1 overflow-y-auto p-2">
         {navItems.map(({ page, label, icon: Icon, tile }) => {

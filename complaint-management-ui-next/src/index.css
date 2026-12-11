@@ -215,3 +215,13 @@
     }
 }
 
+/* Static gradient for the workspace title, shared across its text lines. */
+.qm-title-shine {
+  background-image: linear-gradient(100deg, var(--qm-text) 0%, var(--qm-blue) 52%, var(--qm-text) 100%);
+  background-size: 100% 100%;
+  background-position: center;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+

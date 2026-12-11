@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 export function useWorkspaceSidebar() {
   const [wide, setWide] = useState(() => window.innerWidth >= 1200);
-  const [expanded, setExpanded] = useState(() => window.innerWidth >= 1500);
+  const [expanded, setExpanded] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
