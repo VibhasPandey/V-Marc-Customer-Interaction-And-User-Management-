@@ -21,6 +21,7 @@ import { useWorkspaceSidebar } from '@/hooks/useWorkspaceSidebar';
 import BackButton from '@/components/BackButton';
 import { columns } from '@/data/demoRequests';
 import type { Request } from '@/types/requests';
+import { matchesRequestSearch } from '@/lib/requestSearch';
 
 type DashboardPageProps = {
   requests: Request[];
@@ -66,10 +67,7 @@ export default function DashboardPage({
   const filtered = useMemo(
     () =>
       requests.filter((request) => {
-        const matchesQuery =
-          `${request.id} ${request.callerName} ${request.category} ${request.description} ${request.city}`
-            .toLowerCase()
-            .includes(query.toLowerCase());
+        const matchesQuery = matchesRequestSearch(request, query);
         const matchesFilter = activeFilter === 'All requests' || request.status === activeFilter;
         return matchesQuery && matchesFilter;
       }),
@@ -381,6 +379,12 @@ function RequestCard({ request, onClick }: { request: Request; onClick: () => vo
         <span className="truncate pr-2 text-xs font-medium text-qm-muted">To: {request.redirectTo}</span>
         <span className="shrink-0 text-xs text-qm-muted">{request.createdLabel}</span>
       </div>
+      {request.updatedAt && (
+        <p className="border-t border-qm-border pt-3 text-xs text-qm-muted">
+          <span className="font-semibold text-qm-text">{request.reopened && request.status === 'Open' ? 'Reopened at' : 'Updated at'}:</span>{' '}
+          {new Date(request.updatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
+        </p>
+      )}
     </Card>
   );
 }

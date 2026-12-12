@@ -10,6 +10,7 @@ import { useCreatedRequestNotice } from '@/hooks/useCreatedRequestNotice';
 import MastersPage from '@/screens/MastersPage';
 import { MasterOptionsProvider } from '@/hooks/useMasterOptions';
 import { createHelpDeskTicket } from '@/lib/apiClient';
+import { matchesRequestSearch } from '@/lib/requestSearch';
 
 function AppRouteContent() {
   const { route, navigate } = usePathNavigation();
@@ -17,18 +18,7 @@ function AppRouteContent() {
   const { isDark, toggleTheme } = useTheme();
   const { requests, loadError, addRequest, updateRequest } = useRequests();
   const searchRequest = (query: string) => {
-    const normalizedQuery = query.toLocaleLowerCase();
-    const request = requests.find((item) => [
-      item.id,
-      item.callerName,
-      item.callerType,
-      item.contactNumber,
-      item.city,
-      item.category,
-      item.redirectTo,
-      item.pendingAssignee,
-      item.description,
-    ].some((value) => value?.toLocaleLowerCase().includes(normalizedQuery)));
+    const request = requests.find((item) => matchesRequestSearch(item, query));
     if (!request) return false;
     navigate(routes.requestDetails(request.id));
     return true;

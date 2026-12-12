@@ -5,7 +5,7 @@ import type { Request } from '@/types/requests';
 import { initializeDatabase } from '../db/initialize';
 import { formatRequestID, getFinancialYear, getLastSubmittedNumber } from './generateID';
 
-type RequestRow = { RequestId: string; FormDataJson: string; Reopened: boolean; CreatedAt: Date };
+type RequestRow = { RequestId: string; FormDataJson: string; Reopened: boolean; CreatedAt: Date; UpdatedAt: Date };
 
 export class RequestIdConflictError extends Error {
   constructor(public readonly nextRequestId: string) {
@@ -23,13 +23,14 @@ function mapRow(row: RequestRow): Request {
     ageHours,
     createdLabel: ageHours < 1 ? 'Just now' : ageHours < 24 ? `${ageHours} hours ago` : `${Math.floor(ageHours / 24)} days ago`,
     reopened: row.Reopened,
+    updatedAt: new Date(row.UpdatedAt).toISOString(),
   };
 }
 
 export async function listRequests(): Promise<Request[]> {
   const pool = await initializeDatabase();
   const result = await pool.request().query<RequestRow>(
-    'SELECT RequestId, FormDataJson, Reopened, CreatedAt FROM dbo.Requests ORDER BY CreatedAt DESC',
+    'SELECT RequestId, FormDataJson, Reopened, CreatedAt, UpdatedAt FROM dbo.Requests ORDER BY CreatedAt DESC',
   );
   return result.recordset.map(mapRow);
 }
@@ -76,7 +77,7 @@ export async function createRequestRecord(form: RequestFormData, id: string): Pr
       );
     }
 
-    const savedRequest = { ...createRequest({ ...form, requestId: id }, id), ageHours: 0, createdLabel: 'Just now' };
+    const savedRequest = { ...createRequest({ ...form, requestId: id }, id), ageHours: 0, createdLabel: 'Just now', updatedAt: new Date().toISOString() };
     await transaction.commit();
     return savedRequest;
   } catch (error) {
@@ -88,18 +89,21 @@ export async function createRequestRecord(form: RequestFormData, id: string): Pr
 export async function updateRequestRecord(id: string, form: RequestFormData): Promise<Request | null> {
   const pool = await initializeDatabase();
   const existing = await pool.request().input('id', sql.NVarChar(80), id)
-    .query<RequestRow>('SELECT RequestId, FormDataJson, Reopened, CreatedAt FROM dbo.Requests WHERE RequestId = @id');
+    .query<RequestRow>('SELECT RequestId, FormDataJson, Reopened, CreatedAt, UpdatedAt FROM dbo.Requests WHERE RequestId = @id');
   const current = existing.recordset[0];
   if (!current) return null;
 
   const previous = mapRow(current);
   const next = createRequest(form, id);
+  const statusChanged = previous.status !== next.status;
   const reopened = Boolean(current.Reopened || (previous.status === 'Closed' && next.status === 'Open'));
-  await pool.request()
+  const result = await pool.request()
     .input('id', sql.NVarChar(80), id)
     .input('form', sql.NVarChar(sql.MAX), JSON.stringify({ ...form, requestId: id }))
     .input('reopened', reopened)
-    .query('UPDATE dbo.Requests SET FormDataJson = @form, Reopened = @reopened, UpdatedAt = SYSUTCDATETIME() WHERE RequestId = @id');
+    .input('statusChanged', statusChanged)
+    .query<{ UpdatedAt: Date }>('UPDATE dbo.Requests SET FormDataJson = @form, Reopened = @reopened, UpdatedAt = CASE WHEN @statusChanged = 1 THEN SYSUTCDATETIME() ELSE UpdatedAt END WHERE RequestId = @id; SELECT UpdatedAt FROM dbo.Requests WHERE RequestId = @id');
 
-  return { ...next, ageHours: previous.ageHours, createdLabel: previous.createdLabel, reopened };
+  const updatedAt = result.recordset[0]?.UpdatedAt ?? current.UpdatedAt;
+  return { ...next, ageHours: previous.ageHours, createdLabel: previous.createdLabel, reopened, updatedAt: new Date(updatedAt).toISOString() };
 }
