@@ -220,7 +220,7 @@ export default function DashboardPage({
                   <option>Pending at</option>
                   <option>Closed</option>
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-[18px] size-3.5 text-qm-muted" />
+                <ChevronDown className="pointer-events-none absolute right-3 top-4.5 size-3.5 text-qm-muted" />
               </label>
               <Button
                 variant="outline"
@@ -317,7 +317,7 @@ function Metric({
   }[accent];
   return (
     <Card
-      className={`min-h-[156px] gap-4 rounded-[20px] border border-t-4 bg-qm-card p-5 shadow-md dark:shadow-none ring-qm-border transition-colors hover:border-qm-blue/30 sm:p-6 ${accents}`}
+      className={`min-h-40 gap-4 rounded-[20px] border border-t-4 bg-qm-card p-5 shadow-md dark:shadow-none ring-qm-border transition-colors hover:border-qm-blue/30 sm:p-6 ${accents}`}
     >
       <div className="flex items-center justify-between">
         <p className="text-sm font-semibold text-qm-muted">{label}</p>

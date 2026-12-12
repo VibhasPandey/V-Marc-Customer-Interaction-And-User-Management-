@@ -215,6 +215,43 @@
     }
 }
 
+/*
+ * Default display scale. The UI is designed for wide monitors, so narrower
+ * screens get the whole layout shrunk instead of overflowing.
+ * This is CSS zoom, not the browser's own zoom level (a page cannot set that).
+ */
+:root {
+  --app-zoom: 1;
+}
+
+@media (width < 1440px) {
+  :root {
+    --app-zoom: 0.75;
+  }
+}
+
+@media (width >= 1440px) {
+  :root {
+    --app-zoom: 0.9;
+  }
+}
+
+@supports (zoom: 1) {
+  html {
+    zoom: var(--app-zoom);
+  }
+
+  /*
+   * `zoom` does not divide vh units, so a `min-h-screen` wrapper would render
+   * shorter than the window and leave a strip of page background below it.
+   * Unlayered rules win over Tailwind's layered utilities, so this replaces
+   * the generated `min-height: 100vh`.
+   */
+  .min-h-screen {
+    min-height: calc(100vh / var(--app-zoom));
+  }
+}
+
 /* Static gradient for the workspace title, shared across its text lines. */
 .qm-title-shine {
   background-image: linear-gradient(100deg, var(--qm-text) 0%, var(--qm-blue) 52%, var(--qm-text) 100%);
