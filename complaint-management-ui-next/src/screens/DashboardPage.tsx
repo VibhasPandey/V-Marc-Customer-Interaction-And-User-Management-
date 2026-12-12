@@ -87,6 +87,7 @@ export default function DashboardPage({
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={onExitWorkspace} label="Back to workspace entry" />}
+        requests={requests}
         onSearchRequest={onSearchRequest}
       />
 

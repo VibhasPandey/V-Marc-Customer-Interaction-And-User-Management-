@@ -14,6 +14,7 @@ import WorkspaceHeader from '@/components/WorkspaceHeader';
 import { useHelpDeskFormState, type HelpDeskFormData, type Requester } from '@/hooks/useHelpDeskFormState';
 import { helpDeskAssignees, mockRequester } from '@/config/helpDesk';
 import FormActionBar from './FormActionBar';
+import type { Request } from '@/types/requests';
 
 export type { HelpDeskFormData, Requester };
 
@@ -29,9 +30,10 @@ type HelpDeskFormProps = {
   onLogout: () => void;
   onSearchRequest: (query: string) => boolean;
   requester?: Requester; // later: comes from the login / SSO session
+  requests: Request[];
 };
 
-export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onOpenMasters, onLogout, onSearchRequest, requester = mockRequester }: HelpDeskFormProps) {
+export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggleTheme, onCreated, onCancel, onOpenRequest, onOpenMasters, onLogout, onSearchRequest, requester = mockRequester, requests }: HelpDeskFormProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const { form: f, update, isMissing: missing, errorFor: err, isRequired, completed, requiredCount, submitError, submit: handleSubmit, reset: handleReset } =
     useHelpDeskFormState({ onCreated, requester });
@@ -55,6 +57,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={onCancel} label="Back to dashboard" />}
+        requests={requests}
         onSearchRequest={onSearchRequest}
       />
 

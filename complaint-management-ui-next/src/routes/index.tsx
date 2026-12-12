@@ -40,11 +40,11 @@ function AppRouteContent() {
   }
 
   if (route === routes.newHelpDeskRequest) {
-    return <HelpDeskForm isDark={isDark} requestCount={requests.length} countFlash={countFlash} onToggleTheme={toggleTheme} onCreated={handleHelpDeskCreated} onCancel={() => navigate(routes.dashboard)} onOpenRequest={() => navigate(routes.newRequest)} onOpenMasters={() => navigate(routes.masters)} onLogout={() => navigate(routes.home)} onSearchRequest={searchRequest} />;
+    return <HelpDeskForm isDark={isDark} requestCount={requests.length} countFlash={countFlash} requests={requests} onToggleTheme={toggleTheme} onCreated={handleHelpDeskCreated} onCancel={() => navigate(routes.dashboard)} onOpenRequest={() => navigate(routes.newRequest)} onOpenMasters={() => navigate(routes.masters)} onLogout={() => navigate(routes.home)} onSearchRequest={searchRequest} />;
   }
 
   if (route === routes.masters) {
-    return <MastersPage requestCount={requests.length} countFlash={countFlash} isDark={isDark} onToggleTheme={toggleTheme} onNavigate={(page) => {
+    return <MastersPage requestCount={requests.length} countFlash={countFlash} isDark={isDark} requests={requests} onToggleTheme={toggleTheme} onNavigate={(page) => {
       if (page === 'dashboard' || page === 'requests') navigate(routes.dashboard);
       else if (page === 'request') navigate(routes.newRequest);
       else if (page === 'helpDesk') navigate(routes.newHelpDeskRequest);

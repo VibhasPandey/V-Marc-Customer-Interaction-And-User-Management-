@@ -8,11 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useWorkspaceSidebar } from '@/hooks/useWorkspaceSidebar';
 import { useMasterOptions } from '@/hooks/useMasterOptions';
+import type { Request } from '@/types/requests';
 
 type MastersPageProps = {
   requestCount: number;
   countFlash: boolean;
   isDark: boolean;
+  requests: Request[];
   onToggleTheme: () => void;
   onNavigate: (page: WorkspacePage) => void;
   onLogout: () => void;
@@ -59,7 +61,7 @@ const masterCatalog = [
   },
 ] as const;
 
-export default function MastersPage({ requestCount, countFlash, isDark, onToggleTheme, onNavigate, onLogout, onSearchRequest }: MastersPageProps) {
+export default function MastersPage({ requestCount, countFlash, isDark, requests, onToggleTheme, onNavigate, onLogout, onSearchRequest }: MastersPageProps) {
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const { getOptions, setOptions } = useMasterOptions();
   const [selectedKey, setSelectedKey] = useState<(typeof masterCatalog)[number]['key']>('product');
@@ -120,6 +122,7 @@ export default function MastersPage({ requestCount, countFlash, isDark, onToggle
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={() => onNavigate('dashboard')} label="Back to dashboard" />}
+        requests={requests}
         onSearchRequest={onSearchRequest}
       />
 

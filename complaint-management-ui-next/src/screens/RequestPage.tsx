@@ -59,6 +59,7 @@ export default function RequestPage({ requestCount, countFlash, isDark, requests
         isDark={isDark}
         onToggleTheme={onToggleTheme}
         backButton={<BackButton onClick={onCancel} label="Back to requests" />}
+        requests={requests}
         onSearchRequest={onSearchRequest}
       />
 
