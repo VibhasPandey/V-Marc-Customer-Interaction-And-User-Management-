@@ -14,6 +14,7 @@ import ComplaintRoutingCard from './ComplaintRoutingCard';
 import ComplaintCategoryDetails from './ComplaintCategoryDetails';
 import FormActionBar from './FormActionBar';
 import RequestFormProvider from './FormContext';
+import { useAutoScrollFormFocus } from '@/hooks/useAutoScrollFormFocus';
 
 export type { RequestFormData };
 
@@ -46,6 +47,7 @@ export default function RequestForm({ formType, onCreated, onCancel, requests = 
     submit: handleSubmit,
   } = useRequestFormState({ formType, onCreated, initialValues, editMode });
   const detailsRef = useRef<HTMLDivElement>(null);
+  const handleFieldFocus = useAutoScrollFormFocus();
 
   const f = formData;
   const scrollTo = (getTarget: () => HTMLElement | null) => {
@@ -68,7 +70,7 @@ export default function RequestForm({ formType, onCreated, onCancel, requests = 
 
   return (
     <RequestFormProvider value={{ form: f, formType, update, errorFor: err, requests, phoneMessage, setPhoneTouched, readOnly: editMode }}>
-      <form onSubmit={handleSubmit} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
+      <form onSubmit={handleSubmit} onFocusCapture={handleFieldFocus} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
         {submitError && <p role="alert" className="mx-auto mt-4 w-full max-w-[1500px] px-4 text-sm font-semibold text-red-700">{submitError}</p>}
         <div className={cx('mx-auto w-full  flex-1 pb-8', pageGutter)}>
           <RequestInformationBand heading={heading} completed={completedRequired} total={totalRequired} showProgress={!editMode} />

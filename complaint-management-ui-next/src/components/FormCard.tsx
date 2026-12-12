@@ -29,7 +29,7 @@ export function FormCard({ n, accent, icon: Icon, title, description, children, 
   const titleId = `section-${n}-title`;
 
   return (
-    <section aria-labelledby={titleId} style={{ containerType: 'inline-size' }} className={cx('overflow-hidden rounded-xl border border-qm-border bg-qm-card shadow-[0_1px_2px_rgba(23,36,59,0.05)] dark:shadow-none', className)}>
+    <section aria-labelledby={titleId} data-form-card style={{ containerType: 'inline-size' }} className={cx('scroll-mt-24 overflow-hidden rounded-xl border border-qm-border bg-qm-card shadow-[0_1px_2px_rgba(23,36,59,0.05)] dark:shadow-none', className)}>
       <header className={cx('relative flex items-center gap-3 border-b border-qm-border bg-linear-to-r to-qm-card py-3.5 pl-5 pr-4', colors.header)}>
         <span aria-hidden className={cx('absolute inset-y-0 left-0 w-1', colors.strip)} />
         <span className={cx('flex size-9 shrink-0 items-center justify-center rounded-[10px] shadow-sm ring-1', colors.icon)}>

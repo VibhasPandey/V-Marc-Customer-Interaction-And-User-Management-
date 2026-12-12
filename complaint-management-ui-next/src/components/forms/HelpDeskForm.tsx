@@ -15,6 +15,7 @@ import { useHelpDeskFormState, type HelpDeskFormData, type Requester } from '@/h
 import { helpDeskAssignees, mockRequester } from '@/config/helpDesk';
 import FormActionBar from './FormActionBar';
 import type { Request } from '@/types/requests';
+import { useAutoScrollFormFocus } from '@/hooks/useAutoScrollFormFocus';
 
 export type { HelpDeskFormData, Requester };
 
@@ -38,6 +39,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
   const { form: f, update, isMissing: missing, errorFor: err, isRequired, completed, requiredCount, submitError, submit: handleSubmit, reset: handleReset } =
     useHelpDeskFormState({ onCreated, requester });
   const requestApi: FieldApi<HelpDeskFormData> = { form: f, update, errorFor: err, isRequired };
+  const handleFieldFocus = useAutoScrollFormFocus();
 
   const checklist: ChecklistItem[] = [
     { label: 'Choose the department', done: !missing('department') },
@@ -71,7 +73,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
         <p className="mt-1.5 text-sm text-qm-muted">Choose a department and tell us what you need. It will be routed there automatically.</p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
+      <form onSubmit={handleSubmit} onFocusCapture={handleFieldFocus} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
         {submitError && <p role="alert" className="mx-auto w-full max-w-[1600px] px-4 pb-3 text-sm font-semibold text-red-700">{submitError}</p>}
         <div className={cx('mx-auto w-full max-w-[1600px] flex-1 pb-8', pageGutter)}>
           <div className="grid items-start gap-5 min-[1200px]:grid-cols-[minmax(0,1fr)_285px]">
