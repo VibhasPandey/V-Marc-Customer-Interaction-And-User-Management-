@@ -73,7 +73,7 @@ export default function HelpDeskForm({ isDark, requestCount, countFlash, onToggl
         <p className="mt-1.5 text-sm text-qm-muted">Choose a department and tell us what you need. It will be routed there automatically.</p>
       </div>
 
-      <form onSubmit={handleSubmit} onFocusCapture={handleFieldFocus} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
+      <form onSubmit={handleSubmit} onFocusCapture={handleFieldFocus} onClickCapture={handleFieldFocus} noValidate className={cx('flex w-full flex-1 flex-col', enter)}>
         {submitError && <p role="alert" className="mx-auto w-full max-w-[1600px] px-4 pb-3 text-sm font-semibold text-red-700">{submitError}</p>}
         <div className={cx('mx-auto w-full max-w-[1600px] flex-1 pb-8', pageGutter)}>
           <div className="grid items-start gap-5 min-[1200px]:grid-cols-[minmax(0,1fr)_285px]">

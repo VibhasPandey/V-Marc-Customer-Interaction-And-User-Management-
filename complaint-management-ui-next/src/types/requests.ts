@@ -14,6 +14,7 @@ export type Request = {
   description: string;
   status: Status;
   reopened?: boolean;
+  createdAt?: string;
   updatedAt?: string;
   ageHours: number;
   createdLabel: string;

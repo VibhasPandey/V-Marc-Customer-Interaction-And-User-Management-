@@ -1,12 +1,15 @@
-import { useCallback, useRef, type FocusEvent } from 'react';
+import { useCallback, useRef, type SyntheticEvent } from 'react';
 
 /** Keep focused fields visible and bring a newly focused form card into view. */
 export function useAutoScrollFormFocus() {
   const previousCard = useRef<HTMLElement | null>(null);
 
-  return useCallback((event: FocusEvent<HTMLFormElement>) => {
-    const field = event.target;
-    if (!(field instanceof HTMLElement)) return;
+  return useCallback((event: SyntheticEvent<HTMLFormElement>) => {
+    const target = event.target;
+    if (!(target instanceof HTMLElement)) return;
+    const field = target.closest<HTMLElement>('input, select, textarea, button, [tabindex]');
+    if (!field) return;
+    if (event.type === 'click' && document.activeElement !== field) return;
     const card = field.closest<HTMLElement>('[data-form-card]');
     if (!card) return;
 

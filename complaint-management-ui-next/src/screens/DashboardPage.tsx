@@ -235,7 +235,13 @@ export default function DashboardPage({
 
           <section aria-label="Requests by status" className="grid items-start gap-4 lg:grid-cols-3">
             {columns.map((column) => {
-              const items = filtered.filter((request) => request.status === column.status);
+              const items = filtered
+                .filter((request) => request.status === column.status)
+                .sort((a, b) => {
+                  const createdAtA = Date.parse(a.createdAt ?? '') || 0;
+                  const createdAtB = Date.parse(b.createdAt ?? '') || 0;
+                  return createdAtB - createdAtA;
+                });
               const totalInColumn = requests.filter((request) => request.status === column.status).length;
               return (
                 <div

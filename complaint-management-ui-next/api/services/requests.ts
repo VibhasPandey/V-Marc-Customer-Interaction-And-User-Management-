@@ -23,6 +23,7 @@ function mapRow(row: RequestRow): Request {
     ageHours,
     createdLabel: ageHours < 1 ? 'Just now' : ageHours < 24 ? `${ageHours} hours ago` : `${Math.floor(ageHours / 24)} days ago`,
     reopened: row.Reopened,
+    createdAt: new Date(row.CreatedAt).toISOString(),
     updatedAt: new Date(row.UpdatedAt).toISOString(),
   };
 }
@@ -77,7 +78,8 @@ export async function createRequestRecord(form: RequestFormData, id: string): Pr
       );
     }
 
-    const savedRequest = { ...createRequest({ ...form, requestId: id }, id), ageHours: 0, createdLabel: 'Just now', updatedAt: new Date().toISOString() };
+    const createdAt = new Date().toISOString();
+    const savedRequest = { ...createRequest({ ...form, requestId: id }, id), ageHours: 0, createdLabel: 'Just now', createdAt, updatedAt: createdAt };
     await transaction.commit();
     return savedRequest;
   } catch (error) {
@@ -105,5 +107,5 @@ export async function updateRequestRecord(id: string, form: RequestFormData): Pr
     .query<{ UpdatedAt: Date }>('UPDATE dbo.Requests SET FormDataJson = @form, Reopened = @reopened, UpdatedAt = CASE WHEN @statusChanged = 1 THEN SYSUTCDATETIME() ELSE UpdatedAt END WHERE RequestId = @id; SELECT UpdatedAt FROM dbo.Requests WHERE RequestId = @id');
 
   const updatedAt = result.recordset[0]?.UpdatedAt ?? current.UpdatedAt;
-  return { ...next, ageHours: previous.ageHours, createdLabel: previous.createdLabel, reopened, updatedAt: new Date(updatedAt).toISOString() };
+  return { ...next, ageHours: previous.ageHours, createdLabel: previous.createdLabel, reopened, createdAt: previous.createdAt, updatedAt: new Date(updatedAt).toISOString() };
 }
