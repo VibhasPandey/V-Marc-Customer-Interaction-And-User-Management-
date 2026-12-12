@@ -44,8 +44,8 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
                 <UsersCollaboration aria-hidden className="size-[22px]" />
               </span>
               <div className="qm-title-shine min-w-0">
-                <p className="text-[16px] font-black leading-none tracking-[0.06em]">Customer Information and </p>
-                <p className="text-[16px] font-black leading-none tracking-[0.06em]">Service Management </p>
+                <p className="text-[18px] font-black leading-none tracking-[0.06em]">Customer Interaction and </p>
+                <p className="text-[18px] font-black leading-none tracking-[0.06em]">Service Management Systems </p>
                 {/* <p className="mt-1.5 hidden truncate text-[10px] font-semibold leading-none tracking-[0.035em] text-qm-muted min-[900px]:block">Customer Interaction &amp; Service Management</p> */}
               </div>
             </div>

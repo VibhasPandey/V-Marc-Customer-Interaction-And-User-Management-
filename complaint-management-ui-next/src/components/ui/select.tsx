@@ -56,30 +56,180 @@ function SelectTrigger({
   )
 }
 
+// function SelectContent({
+//   className,
+//   children,
+//   position = "item-aligned",
+//   align = "center",
+//   ...props
+// }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+//   return (
+//     <SelectPrimitive.Portal>
+//       <SelectPrimitive.Content
+//         data-slot="select-content"
+//         data-align-trigger={position === "item-aligned"}
+//         className={cn("relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", position ==="popper"&&"data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1", className )}
+//         position={position}
+//         align={align}
+//         {...props}
+//       >
+//         <SelectScrollUpButton />
+//         <SelectPrimitive.Viewport
+//           data-position={position}
+//           className={cn(
+//             "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",
+//             position === "popper" && ""
+//           )}
+//         >
+//           {children}
+//         </SelectPrimitive.Viewport>
+//         <SelectScrollDownButton />
+//       </SelectPrimitive.Content>
+//     </SelectPrimitive.Portal>
+//   )
+// }
+// function SelectContent({
+//   className,
+//   children,
+//   position = "popper",
+//   align = "start",
+//   sideOffset = 4,
+//   ...props
+// }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+//   return (
+//     <SelectPrimitive.Portal>
+//       <SelectPrimitive.Content
+//         data-slot="select-content"
+//         data-align-trigger={position === "item-aligned"}
+//         className={cn(
+//           "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+//           position === "popper" &&
+//             "w-(--radix-select-trigger-width) min-w-(--radix-select-trigger-width) max-w-(--radix-select-trigger-width)",
+//           className
+//         )}
+//         position={position}
+//         align={align}
+//         sideOffset={sideOffset}
+//         {...props}
+//       >
+//         <SelectScrollUpButton />
+//         <SelectPrimitive.Viewport
+//           data-position={position}
+//           className={cn(
+//             position === "popper" && "w-full min-w-(--radix-select-trigger-width)"
+//           )}
+//         >
+//           {children}
+//         </SelectPrimitive.Viewport>
+//         <SelectScrollDownButton />
+//       </SelectPrimitive.Content>
+//     </SelectPrimitive.Portal>
+//   )
+// }
+// function SelectContent({
+//   className,
+//   children,
+//   position = "popper",
+//   align = "start",
+//   sideOffset = 4,
+//   ...props
+// }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+//   // Render outside <body> so the global zoom doesn't get applied twice
+//   const portalContainer =
+//     typeof document !== "undefined" ? document.documentElement : undefined
+
+//   return (
+//     <SelectPrimitive.Portal container={portalContainer}>
+//       <SelectPrimitive.Content
+//         data-slot="select-content"
+//         data-align-trigger={position === "item-aligned"}
+//         className={cn(
+//           "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+//           position === "popper" &&
+//             "w-(--radix-select-trigger-width) min-w-(--radix-select-trigger-width) max-w-(--radix-select-trigger-width)",
+//           className
+//         )}
+//         position={position}
+//         align={align}
+//         sideOffset={sideOffset}
+//         {...props}
+//       >
+//         <SelectScrollUpButton />
+//         <SelectPrimitive.Viewport
+//           data-position={position}
+//           className={cn(
+//             position === "popper" && "w-full min-w-(--radix-select-trigger-width)"
+//           )}
+//         >
+//           {children}
+//         </SelectPrimitive.Viewport>
+//         <SelectScrollDownButton />
+//       </SelectPrimitive.Content>
+//     </SelectPrimitive.Portal>
+//   )
+// }
+function getZoom(el: HTMLElement | null) {
+  let z = 1
+  while (el) {
+    const v = parseFloat(getComputedStyle(el).zoom)
+    if (!Number.isNaN(v) && v > 0) z *= v
+    el = el.parentElement
+  }
+  return z
+}
+
 function SelectContent({
   className,
   children,
-  position = "item-aligned",
-  align = "center",
+  position = "popper",
+  align = "start",
+  sideOffset = 4,
+  style,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+  // Effective page zoom (html + body). 1 when there is no zoom.
+  const zoom = typeof document !== "undefined" ? getZoom(document.body) : 1
+
+  // Counter-scale Radix's positioning wrapper so its translate() is in real screen px
+  const setRef = React.useCallback(
+    (node: HTMLDivElement | null) => {
+      const wrapper = node?.parentElement
+      if (wrapper && zoom !== 1) wrapper.style.zoom = String(1 / zoom)
+    },
+    [zoom]
+  )
+
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
+        ref={setRef}
         data-slot="select-content"
         data-align-trigger={position === "item-aligned"}
-        className={cn("relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95", position ==="popper"&&"data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1", className )}
+        className={cn(
+          "relative z-50 max-h-(--radix-select-content-available-height) min-w-36 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover text-popover-foreground shadow-md ring-1 ring-foreground/10 duration-100 data-[align-trigger=true]:animate-none data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          className
+        )}
+        style={{
+          ...(position === "popper"
+            ? {
+                zoom,
+                width: `calc(var(--radix-select-trigger-width) / ${zoom})`,
+                minWidth: `calc(var(--radix-select-trigger-width) / ${zoom})`,
+                maxWidth: `calc(var(--radix-select-trigger-width) / ${zoom})`,
+                maxHeight: `calc(var(--radix-select-content-available-height) / ${zoom})`,
+              }
+            : {}),
+          ...style,
+        }}
         position={position}
         align={align}
+        sideOffset={sideOffset}
         {...props}
       >
         <SelectScrollUpButton />
         <SelectPrimitive.Viewport
           data-position={position}
-          className={cn(
-            "data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width)",
-            position === "popper" && ""
-          )}
+          className={cn(position === "popper" && "w-full")}
         >
           {children}
         </SelectPrimitive.Viewport>
@@ -88,7 +238,6 @@ function SelectContent({
     </SelectPrimitive.Portal>
   )
 }
-
 function SelectLabel({
   className,
   ...props
