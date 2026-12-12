@@ -845,7 +845,7 @@ export default function DashboardPage({ requests, requestCount, countFlash, isDa
       <main className="min-h-screen transition-[margin] duration-300 motion-reduce:transition-none" style={{ marginLeft: wide ? menuWidth : 0 }}>
         <div className="mx-auto max-w-[1600px] px-4 pb-12 pt-8 sm:px-6 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div><p className="mb-2 text-xs font-medium text-qm-muted">Workspace <span className="mx-1">/</span> Requests</p><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Good morning, HR team <span aria-hidden></span></h1><p className="mt-1.5 text-sm text-qm-muted">Here is what's happening with your requests today.</p></div>
+          <div><p className="mb-2 text-xs font-medium text-qm-muted">Workspace <span className="mx-1">/</span> Requests</p><h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{greeting}, Support</h1><p className="mt-1.5 text-sm text-qm-muted">Here is what's happening with your requests today.</p></div>
           <div className="flex flex-wrap gap-2">
             <Button onClick={onNewRequest} className="h-11 gap-2 rounded-2xl bg-qm-blue px-4 text-white hover:bg-qm-blue/90"><Plus className="size-4" /> Log a new request</Button>
             <Button onClick={onNewHelpDeskRequest} variant="outline" className="h-11 gap-2 rounded-2xl border-qm-border bg-qm-card px-4 text-qm-text hover:bg-qm-blue-tint"><Headset className="size-4" /> Help Desk request</Button>
@@ -1330,7 +1330,7 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
           </form>}
           <div className="ml-auto flex shrink-0 items-center gap-2">
             <Button variant="ghost" size="icon" aria-label="Notifications" className="size-9 rounded-lg text-qm-muted hover:bg-qm-blue-tint hover:text-qm-blue"><Bell className="size-4" /></Button>
-            <span className="inline-flex h-8 items-center gap-2 rounded-full border border-qm-border bg-qm-page px-3 text-xs font-semibold max-[599px]:px-2"><span className="size-1.5 rounded-full bg-qm-green" /><span className="max-[599px]:sr-only">HR Team</span></span>
+            <span className="inline-flex h-8 items-center gap-2 rounded-full border border-qm-border bg-qm-page px-3 text-xs font-semibold max-[599px]:px-2"><span className="size-1.5 rounded-full bg-qm-green" /><span className="max-[599px]:sr-only">Support</span></span>
             <Button variant="outline" size="icon" onClick={onToggleTheme} aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'} className="hidden size-9 rounded-lg border-qm-border bg-qm-card text-qm-text hover:bg-qm-blue-tint">{isDark ? <Sun /> : <Moon />}</Button>
           </div>
         </div>

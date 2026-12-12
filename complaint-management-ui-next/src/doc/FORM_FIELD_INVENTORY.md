@@ -35,7 +35,7 @@ The UI has two modes: **Service** (`formType === 'service'`) and **Complaint/req
 | Complaint & purchase details | Order Ref `orderRef` | Text | Optional |
 | Complaint & purchase details | Product `product` | Text | * |
 | Complaint & purchase details | Channel `channel` | Dropdown: `Email`, `Phone` | Optional |
-| Complaint & purchase details | Created By `createdBy` | Text | Read-only; default `HR Team` |
+| Complaint & purchase details | Created By `createdBy` | Text | Read-only; default `Support` |
 | Complaint & purchase details | Job Status `jobStatus` | Dropdown: `Open`, `Pending`, `Closed` | * |
 | Follow-up & contact preferences | Follow-up Date `followUpDate` | `datetime-local` | Read-only; 48 hours after open date |
 | Follow-up & contact preferences | Preferred Contact `preferredContact` | Dropdown: `Phone`, `Email`, `WhatsApp`, `SMS`, `Other` | Optional |
@@ -196,7 +196,7 @@ Shown when category is `FMEG` or `Verticals`. Request path is a button group wit
 | Summary | Attachment `attachments` | File input, multiple files | Optional; current form stores selected file names in a string |
 | Request information | Request ID `requestId` | Text | Read-only; generated when the form initializes |
 | Request information | Open date and time `openDate` | `datetime-local` | Read-only; initialized to current local date/time |
-| Request information | Created by `createdBy` | Text | Read-only; default `HR Team` |
+| Request information | Created by `createdBy` | Text | Read-only; default `Support` |
 | Request information | Initial status | Read-only text value `Open` | System display; mirrors default ticket status |
 
 Category routing defaults (`categoryRouting`): `FMEG` → `FMEG Head`; `Verticals` → `Vertical/State Head`; `Enquiry` → `Handled at HR Desk`; `Coupon` → `Handled at HR Desk`; `Marcomm` → `Marketing Head`; `Credit Note` → `SAP Team Head / Sales Rep`; `Other` → `Handled at HR Desk`. The dropdown also contains `Service Team`.
@@ -220,6 +220,6 @@ Category routing defaults (`categoryRouting`): `FMEG` → `FMEG Head`; `Vertical
 
 - State choices, district lists, and starter city lists are defined in `src/components/forms/indiaLocations.ts`. District choices depend on state; city choices depend on state and district. Unlisted district city lists fall back to district name; city lists include `Other`.
 - Phone normalization and validation are in `normalizeIndianNumber()` and `getPhoneError()` in `src/lib/requestForm.ts`.
-- `initialForm` contains defaults for all form data keys, including hidden/internal fields. Defaults include `brand: V-Marc`, `createdBy: HR Team`, `ticketStatus: Open`, `priority: Normal`, `warrantyStatus: Unknown`, and `partnerResponse: Awaiting`.
+- `initialForm` contains defaults for all form data keys, including hidden/internal fields. Defaults include `brand: V-Marc`, `createdBy: Support`, `ticketStatus: Open`, `priority: Normal`, `warrantyStatus: Unknown`, and `partnerResponse: Awaiting`.
 - Some declared data keys have no active input in this form, or are used only in payload/other flows. Examples include `sourceRef`, `followUpDate` (computed for service submission), `dealerCustomerDetails`, `installationDate`, and the loyalty fields when a non-Coupon category is selected. Use the active JSX as the source for visible controls.
 - Related source files: `src/components/forms/RequestForm.tsx`, `src/components/forms/requestFormFields.tsx`, `src/components/forms/indiaLocations.ts`, `src/lib/requestForm.ts`, and `src/lib/constants.ts`.

@@ -25,7 +25,7 @@
 | Area | Update |
 |---|---|
 | Page chrome | New full-width top bar; new collapsible left navigation sidebar |
-| Top bar | Brand at the extreme left, a rounded search bar near the centre, theme toggle and "HR Team" at the extreme right (toggle first, team pill last) |
+| Top bar | Brand at the extreme left, a rounded search bar near the centre, theme toggle and "Support" at the extreme right (toggle first, team pill last) |
 | Left sidebar | Collapsible; contains three dummy routes; request count badge updates when a request is created |
 | Page heading | Breadcrumb, title, subtitle, form-type switch, status pill, "Back to requests" |
 | Form | Numbered, colour-accented section cards in a responsive grid |
@@ -132,9 +132,9 @@ The content area is **centred in the space remaining after the left sidebar**, w
    - Give it an accessible name ("Search").
 3. **Right-hand controls — at the extreme right.** In this order, left to right:
    - **Theme toggle**: a 36px square button, 9px radius, 1px border, moon icon in light mode and sun icon in dark mode. Hover tints it with the blue tint. It needs an accessible label that states the action ("Switch to dark theme" / "Switch to light theme").
-   - **"HR Team" pill**: 32px high, fully rounded, 1px border, page-background fill, small green dot followed by "HR Team" in 12px semibold. Below 600px wide, hide the text and keep the dot.
+   - **"Support" pill**: 32px high, fully rounded, 1px border, page-background fill, small green dot followed by "Support" in 12px semibold. Below 600px wide, hide the text and keep the dot.
 
-Note the order of the two right-hand items: **theme toggle first, "HR Team" last** (the team pill is the right-most item).
+Note the order of the two right-hand items: **theme toggle first, "Support" last** (the team pill is the right-most item).
 
 ---
 
@@ -249,7 +249,7 @@ Job No.\*, Serial No. / IMEI\*, Model\*, Customer Name\*, Contact No.\* (with +9
 
 **Section 03 — Complaint & purchase details** (violet, clipboard icon)
 *Classify the issue and capture relevant purchase information.*
-Complaint Category (option: "Defective Item"), Purchase Date, Order Ref, Product\*, Channel (Email / Phone), Created By (read-only, "HR Team"), Job Status\* (Open / Pending / Closed).
+Complaint Category (option: "Defective Item"), Purchase Date, Order Ref, Product\*, Channel (Email / Phone), Created By (read-only, "Support"), Job Status\* (Open / Pending / Closed).
 
 **Section 04 — Follow-up & contact preferences** (amber, calendar icon)
 *Set the follow-up window and preferred way to reach the customer.*
@@ -363,7 +363,7 @@ Progress, checklist and tip all switch to match whichever form type is selected.
 | 720–1199px | Slide-out drawer behind the "Menu" tab | Single column; three info cards in a row beneath | 2 columns |
 | Below 720px | Slide-out drawer | Single column; cards stacked | 1 column |
 
-Other rules: no horizontal scrolling at any width; brand text hides below 900px; "HR Team" text hides below 600px; heading actions wrap below the title; footer stacks on mobile.
+Other rules: no horizontal scrolling at any width; brand text hides below 900px; "Support" text hides below 600px; heading actions wrap below the title; footer stacks on mobile.
 
 ---
 
@@ -389,7 +389,7 @@ Preserve exactly: field names and data keys; the submitted data shape; validatio
 **Chrome**
 - [ ] Top bar is full width; brand is at the extreme left with the green mark and "HR workspace" subtitle.
 - [ ] Search bar is a fully rounded pill, positioned near the centre of the bar, with an inner icon and placeholder "Search".
-- [ ] Theme toggle then "HR Team" pill are at the extreme right, in that order.
+- [ ] Theme toggle then "Support" pill are at the extreme right, in that order.
 - [ ] Left sidebar has exactly three routes — Dashboard, Requests (badge 128), New request (active).
 - [ ] Sidebar collapses to a 56px icon rail and expands to 300px, with the content area shifting smoothly; the badge becomes a corner badge when collapsed.
 - [ ] Initial state is expanded at ≥ 1500px, collapsed below; no animation on first load.

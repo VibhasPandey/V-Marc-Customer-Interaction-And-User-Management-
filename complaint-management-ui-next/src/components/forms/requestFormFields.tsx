@@ -20,11 +20,21 @@ function Field({ id, label, required, error, className, children }: FieldProps) 
 type WrapperProps = { id: string; label: string; required?: boolean; error?: string; wrapperClass?: string };
 type TextFieldProps = Omit<React.ComponentProps<'input'>, 'id'> & WrapperProps & { onValueChange?: (value: string) => void };
 export function TextField({ id, label, required, error, wrapperClass, className, onValueChange, ...input }: TextFieldProps) {
+  const isDateInput = input.type === 'date' || input.type === 'datetime-local';
   return <Field id={id} label={label} required={required} error={error} className={wrapperClass}>
     <Input id={id} {...a11y(id, error, required)} className={cx(controlBase, className)} {...input} onChange={(event) => {
       input.onChange?.(event);
       onValueChange?.(event.target.value);
-    }} />
+    }} onKeyDown={isDateInput ? (event) => {
+      if (event.key !== 'Tab') event.preventDefault();
+      input.onKeyDown?.(event);
+    } : input.onKeyDown} onPaste={isDateInput ? (event) => {
+      event.preventDefault();
+      input.onPaste?.(event);
+    } : input.onPaste} onBeforeInput={isDateInput ? (event) => {
+      event.preventDefault();
+      input.onBeforeInput?.(event);
+    } : input.onBeforeInput} />
   </Field>;
 }
 

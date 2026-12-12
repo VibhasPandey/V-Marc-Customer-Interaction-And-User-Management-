@@ -54,6 +54,8 @@ export default function DashboardPage({
   const { wide, expanded, drawerOpen, setExpanded, setDrawerOpen, menuWidth } = useWorkspaceSidebar();
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('All requests');
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
   const handleSidebarNavigate = (page: WorkspacePage) => {
     if (page === 'request') onNewRequest();
@@ -114,7 +116,7 @@ export default function DashboardPage({
             <div>
               {/* <p className="mb-1 text-xs font-semibold text-qm-muted">Workspace <span className="mx-1">/</span> Requests</p> */}
               <h1 className="text-2xl font-bold tracking-tight sm:text-[30px]">
-                Good morning, HR team <span aria-hidden></span>
+                {greeting}, Support
               </h1>
               <p className="mt-1 text-sm text-qm-muted">Here is what's happening with your requests today.</p>
             </div>
