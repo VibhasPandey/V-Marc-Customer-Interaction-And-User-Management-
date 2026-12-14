@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CISMS Dashboard – V1 · Classic (same look)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--surface:#fff;--surface2:#f6f7fd;--border:#dfe4f6;--text:#111827;--muted:#5d667a;--sbg:#fff;--st:#1f2937;--sabg:#e4e9fd;--sa:#3a4de0;--primary:#4454e8;--hbg:#fff;--title:#1c2a6b;--hero:linear-gradient(115deg,#e8efff,#f1eaff);--ht:#111827;--hs:#4b5568;--btn:#4454e8;--btnt:#fff;--a1:#10b981;--a2:#f59e0b;--a3:#4f5de8;--a4:#8b5cf6;--cc:#10b981;--tint:14%;--bt:38%;--top:0px;--r:16px;--ca:1px;--ct:8%;--tg:#7c3aed;--logo:#0b0b0f;--sh:0 2px 8px rgba(70,84,200,.08);--shh:0 6px 16px rgba(70,84,200,.16);--font:Inter,system-ui,sans-serif;--fh:'Space Grotesk',Inter,sans-serif;}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;overflow:hidden;font:14px/1.35 var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:228px 1fr;grid-template-rows:56px 1fr;height:100vh}
+.top{grid-column:1/3;display:grid;grid-template-columns:1fr minmax(280px,380px) 1fr;align-items:center;padding:0 20px;background:var(--hbg);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:10px}
+.bt{width:34px;height:34px;border-radius:10px;background:var(--primary);color:var(--btnt);display:grid;place-items:center}
+.brand b{font:700 14.5px/1.1 var(--fh);letter-spacing:.03em;color:var(--title)}
+.in{height:34px;border-radius:99px;padding:0 12px;display:flex;align-items:center;gap:8px;color:var(--muted);background:var(--surface);border:1px solid var(--border)}
+.in input{border:0;background:transparent;outline:0;width:100%}
+.tr{display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.pill{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--border);background:var(--surface);font-weight:600;font-size:12.5px}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e}
+.side{background:var(--sbg);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:8px 10px 12px;min-height:0}
+.logo{display:flex;flex-direction:column;align-items:center;padding:8px 0 12px;font:800 25px/1 var(--font);letter-spacing:-.02em;color:var(--logo)}
+.nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px;margin-bottom:3px;border-radius:10px;color:var(--st);font-weight:500;position:relative}
+.nav .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+.nav .ic .i{width:16px;height:16px}
+.nav a.on{background:var(--sabg);color:var(--sa);font-weight:600}
+.nav a.on:before{content:"";position:absolute;left:-10px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--primary)}
+.bd{margin-left:auto;font-size:11.5px;font-weight:700;min-width:22px;height:20px;border-radius:99px;display:grid;place-items:center;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--sa)}
+.out{margin-top:auto;border:1px solid var(--border);background:transparent}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 20px 8px}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-radius:var(--r);background:var(--hero);color:var(--ht);border:1px solid var(--border);box-shadow:var(--sh)}
+.hero h1{margin:0;font:700 22px/1.15 var(--fh)}
+.hero p{margin:2px 0 0;font-size:13.5px;color:var(--hs)}
+.btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border:0;border-radius:10px;background:var(--btn);color:var(--btnt);font-weight:600;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr) 1.8fr;gap:12px}
+.stat{display:flex;align-items:center;gap:12px;height:76px;padding:0 16px;border-radius:var(--r);background:color-mix(in srgb,var(--a) var(--tint),var(--surface));border:1px solid color-mix(in srgb,var(--a) var(--bt),var(--border));box-shadow:inset 0 var(--top) 0 var(--a),var(--sh)}
+.ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 20%,var(--surface));color:var(--a)}
+.lb{font-weight:600;font-size:14px}.cp{font-size:12.5px;color:var(--muted)}
+.num{margin-left:auto;font:700 34px/1 var(--fh)}
+.fu .lb{margin-bottom:1px}.fu b{font-size:15px}
+.fu .btn{margin-left:auto;height:34px;background:var(--surface);color:var(--text);border:1px solid var(--border);white-space:nowrap}
+.board{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.bh{display:flex;align-items:center;gap:10px}
+.bh h2{margin:0;font:700 18px/1 var(--fh)}.bh .cp{margin-right:auto}
+.bh .in{border-radius:10px;width:230px}.bh .sq{width:34px;justify-content:center;padding:0}
+.cols{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.open{--c:var(--a2)}.pend{--c:var(--a3)}.closed{--c:var(--cc)}
+.col{display:flex;flex-direction:column;min-height:0;padding:10px;border-radius:var(--r);background:color-mix(in srgb,var(--c) var(--ct),var(--surface2));border:1px solid color-mix(in srgb,var(--c) 24%,var(--border))}
+.ch{display:flex;align-items:center;gap:8px;padding:2px 4px 9px;cursor:pointer}
+.ch b{font-size:15.5px}.ch .cp{margin-left:auto}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cnt{min-width:22px;height:20px;padding:0 6px;border-radius:99px;font-size:12px;font-weight:700;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--c)}
+.cb{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:1px;scrollbar-width:thin}
+.card{background:var(--surface);border:1px solid var(--border);border-left-width:var(--ca);border-radius:10px;padding:9px 12px 8px;box-shadow:var(--sh);cursor:pointer;transition:box-shadow .15s}
+.card:hover{box-shadow:var(--shh)}.card[hidden]{display:none}
+.r1,.r2,.ft{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.id{font:500 11.5px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+.ago{font-size:12px;color:var(--muted)}
+.nm{font-size:15.5px;font-weight:700}
+.tg{display:flex;gap:5px}
+.tag{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--t) 14%,var(--surface));color:var(--t)}
+.tag.rd{--t:#ef4444}.tag{--t:var(--tg)}.tag.rd{--t:#ef4444}
+.loc{font-size:13px;color:var(--muted)}
+.ds{font-size:13.5px;margin-top:3px}
+.pd{font-size:13px;font-weight:600;color:var(--primary);margin-top:3px}
+.ft{margin-top:7px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.ft b{color:var(--text);font-weight:600}
+.add{margin-top:8px;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed color-mix(in srgb,var(--c) 50%,var(--border));border-radius:10px;background:transparent;color:var(--c);font-weight:600;cursor:pointer}
+.col.min .cb,.col.min .add{display:none}
+.foot{text-align:center;font-size:12px;color:var(--muted);padding-bottom:2px}
+.vt{position:fixed;right:14px;bottom:8px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--primary);color:var(--btnt);opacity:.9}
+@media (max-height:820px){.stat{height:64px}.hero{padding:8px 18px}.num{font-size:28px}}
+
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-dash"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-sl"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="i-list"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-plus"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-tk"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></symbol>
+<symbol id="i-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="i-bell"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="i-q"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-us"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="i-ck"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-sw"><path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/></symbol>
+<symbol id="i-ok"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-dn"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-fl"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+<symbol id="i-ar"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-ch"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+</defs></svg>
+<div class="app">
+<header class="top">
+ <div class="brand"><span class="bt"><i data-i="ch"></i></span><b>Customer Interaction and<br>Service Management System</b></div>
+ <label class="in"><i data-i="q"></i><input placeholder="Search requests"></label>
+ <div class="tr"><i data-i="bell"></i><span class="pill">Support</span></div>
+</header>
+<aside class="side">
+ <div class="logo"><svg viewBox="0 0 48 30" width="46"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs><path d="M2 2h10l12 14L36 2h10L24 29Z" fill="url(#lg)"/></svg>V-MARC</div>
+ <nav class="nav">
+  <a class="on" style="--ac:#4454e8"><span class="ic"><i data-i="dash"></i></span>Dashboard</a>
+  <a style="--ac:#f59e0b"><span class="ic"><i data-i="sl"></i></span>Masters</a>
+  <a style="--ac:#8b5cf6"><span class="ic"><i data-i="list"></i></span>Requests<span class="bd" id="bd"></span></a>
+  <a style="--ac:#22c55e"><span class="ic"><i data-i="plus"></i></span>New request</a>
+  <a style="--ac:#3b82f6"><span class="ic"><i data-i="tk"></i></span>Help Desk</a>
+ </nav>
+ <a class="nav out" style="display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;color:var(--st);font-weight:500"><i data-i="out"></i>Logout</a>
+</aside>
+<main class="main">
+ <section class="hero"><div><h1>Good afternoon, Support</h1><p>Here is what's happening with your requests today.</p></div><button class="btn"><i data-i="plus"></i>Log a new request</button></section>
+ <section class="stats">
+  <div class="stat" style="--a:var(--a1)"><span class="ico"><i data-i="us"></i></span><div><div class="lb">Total requests</div><div class="cp">Across all statuses</div></div><span class="num" id="n1"></span></div>
+  <div class="stat" style="--a:var(--a2)"><span class="ico"><i data-i="ck"></i></span><div><div class="lb">Open requests</div><div class="cp">Waiting for action</div></div><span class="num" id="n2"></span></div>
+  <div class="stat" style="--a:var(--a3)"><span class="ico"><i data-i="sw"></i></span><div><div class="lb">Pending at</div><div class="cp">With another team</div></div><span class="num" id="n3"></span></div>
+  <div class="stat" style="--a:var(--a4)"><span class="ico"><i data-i="ok"></i></span><div><div class="lb">Closed requests</div><div class="cp">Resolved successfully</div></div><span class="num" id="n4"></span></div>
+  <div class="stat fu" style="--a:var(--a2)"><span class="ico"><i data-i="ck"></i></span><div><div class="lb">48-hour follow-up</div><div class="cp"><b>0</b> requests crossed 48 hours</div></div><button class="btn">Review pending<i data-i="ar"></i></button></div>
+ </section>
+ <section class="board">
+  <div class="bh"><h2>Request board</h2><span class="cp">Track requests through each stage.</span>
+   <label class="in"><i data-i="q"></i><input id="q" placeholder="Search requests"></label>
+   <span class="in"><i data-i="fl"></i><b style="color:var(--text);font-size:13px">All requests</b><i data-i="dn"></i></span>
+   <span class="in sq"><i data-i="sw"></i></span></div>
+  <div class="cols" id="cols"></div>
+ </section>
+ <div class="foot">Showing 6 of 6 requests · Demo data for frontend preview</div>
+</main></div>
+<span class="vt">V1 · Classic (same look)</span>
+<script>
+const D=[
+{id:'VIL/2026-27/10006',n:'Neha',r:'Customer',l:'Muzaffarnagar, Uttar Pradesh',d:'Geyser not Working',t:['FMEG','Reopened'],to:'Service Team',u:'Reopened 12 Dec, 6:20 pm',s:'open'},
+{id:'VIL/2026-27/10005',n:'Vibhas t4',r:'Dealer/Retailer',l:'Haridwar, Uttarakhand',t:['Coupon'],to:'Handled at HR Desk',u:'Updated 12 Dec, 5:33 pm',s:'open'},
+{id:'VIL/2026-27/10004',n:'Vibhas t2',r:'Employee',l:'New Delhi, Delhi',d:'faulty',t:['FMEG'],to:'Marketing Head',u:'Updated 12 Dec, 5:12 pm',s:'open'},
+{id:'VIL/2026-27/10002',n:'Vibhas t2',r:'Distributor',l:'Haridwar, Uttarakhand',t:['Marcomm'],to:'Marketing Head',u:'Updated 12 Dec, 2:28 pm',s:'open'},
+{id:'VIL/2026-27/10001',n:'Vibhas t',r:'Electrician/Contractor',l:'Haridwar, Uttarakhand',t:['Marcomm'],p:'Yuvraj',to:'Marketing Head',u:'Updated 12 Dec, 2:28 pm',s:'pend'},
+{id:'VIL/2026-27/10003',n:'Vibhas t3',r:'Project buyer/Consultant',l:'Haridwar, Uttarakhand',t:['Marcomm'],to:'Marketing Head',u:'Updated 12 Dec, 2:30 pm',s:'closed'}];
+const COL={open:['Open','Needs attention'],pend:['Pending at','With another team'],closed:['Closed','Resolved requests']};
+const card=x=>`<article class="card"><div class="r1"><span class="id">${x.id}</span><span class="ago">1d ago</span></div><div class="r2"><b class="nm">${x.n}</b><span class="tg">${x.t.map(t=>`<span class="tag${t=='Reopened'?' rd':''}">${t}</span>`).join('')}</span></div><div class="loc">${x.r} · ${x.l}</div>${x.d?`<div class="ds">${x.d}</div>`:''}${x.p?`<div class="pd">Pending at: ${x.p}</div>`:''}<div class="ft"><span>To: <b>${x.to}</b></span><span>${x.u}</span></div></article>`;
+for(const k in COL){const L=D.filter(x=>x.s==k);cols.insertAdjacentHTML('beforeend',`<section class="col ${k}"><div class="ch"><i class="dot"></i><b>${COL[k][0]}</b><span class="cnt">${L.length}</span><span class="cp">${COL[k][1]}</span><i data-i="dn"></i></div><div class="cb">${L.map(card).join('')}</div><button class="add"><i data-i="plus"></i>Add request</button></section>`)}
+n1.textContent=bd.textContent=D.length;n2.textContent=D.filter(x=>x.s=='open').length;n3.textContent=D.filter(x=>x.s=='pend').length;n4.textContent=D.filter(x=>x.s=='closed').length;
+document.querySelectorAll('.ch').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('min'));
+q.oninput=()=>document.querySelectorAll('.card').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q.value.toLowerCase()));
+document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=`<svg class="i"><use href="#i-${e.dataset.i}"/></svg>`);
+</script></body></html>

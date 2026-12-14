@@ -23,6 +23,12 @@ import { columns } from '@/data/demoRequests';
 import type { Request } from '@/types/requests';
 import { matchesRequestSearch } from '@/lib/requestSearch';
 
+const columnTheme: Record<Request['status'], { container: string; pill: string }> = {
+  Open: { container: 'border-qm-amber/25 bg-qm-amber-tint/60', pill: 'bg-qm-amber/15 text-qm-amber' },
+  'Pending at': { container: 'border-qm-blue/25 bg-qm-blue-tint/60', pill: 'bg-qm-blue/15 text-qm-blue' },
+  Closed: { container: 'border-qm-green/25 bg-qm-green-tint/60', pill: 'bg-qm-green/15 text-qm-green' },
+};
+
 type DashboardPageProps = {
   requests: Request[];
   dataError?: string;
@@ -82,7 +88,7 @@ export default function DashboardPage({
   };
 
   return (
-    <div className="min-h-screen bg-qm-page text-qm-text">
+    <div className="flex min-h-screen flex-col bg-qm-page text-qm-text lg:h-screen lg:overflow-hidden">
       <WorkspaceHeader
         isDark={isDark}
         onToggleTheme={onToggleTheme}
@@ -106,37 +112,32 @@ export default function DashboardPage({
       />
 
       <main
-        className="min-h-screen transition-[margin] duration-300 motion-reduce:transition-none"
+        className="flex min-h-0 min-w-0 flex-1 flex-col transition-[margin] duration-300 motion-reduce:transition-none"
         style={{ marginLeft: wide ? menuWidth : 0 }}
       >
-        <div className="w-full p-4 sm:px-7 sm:pt-7 lg:px-9">
-          {dataError && <p role="alert" className="mb-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-800">{dataError}</p>}
-          <div className="mb-6 flex flex-col justify-between gap-4 rounded-[20px] border border-qm-blue/20 bg-linear-to-r from-qm-blue-tint via-qm-card to-qm-violet-tint p-2 shadow-md dark:shadow-none sm:flex-row sm:items-center sm:px-6 sm:py-5">
-            <div>
-              {/* <p className="mb-1 text-xs font-semibold text-qm-muted">Workspace <span className="mx-1">/</span> Requests</p> */}
-              <h1 className="text-2xl font-bold tracking-tight sm:text-[30px]">
+        <div className="flex min-h-0 w-full flex-1 flex-col gap-3 p-4 sm:px-7 sm:py-5 lg:px-9">
+          {dataError && <p role="alert" className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-800">{dataError}</p>}
+
+          {/* Hero */}
+          <div className="flex flex-col justify-between gap-3 rounded-[18px] border border-qm-blue/20 bg-linear-to-r from-qm-blue-tint via-qm-card to-qm-violet-tint p-3 shadow-md dark:shadow-none sm:flex-row sm:items-center sm:px-5 sm:py-3.5">
+            <div className="min-w-0">
+              <h1 className="truncate text-xl font-bold tracking-tight sm:text-2xl">
                 {greeting}, Support
               </h1>
-              <p className="mt-1 text-sm text-qm-muted">Here is what's happening with your requests today.</p>
+              <p className="mt-0.5 text-[13px] text-qm-muted">Here is what's happening with your requests today.</p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 flex-wrap gap-2">
               <Button
                 onClick={onNewRequest}
-                className="h-10 gap-2 rounded-xl bg-qm-blue px-5 text-sm font-semibold text-white shadow-md hover:bg-qm-blue/90 dark:text-qm-page"
+                className="h-9 gap-2 rounded-xl bg-qm-blue px-4 text-[13px] font-semibold text-white shadow-md hover:bg-qm-blue/90 dark:text-qm-page"
               >
                 <Plus className="size-4" /> Log a new request
               </Button>
-              {/* <Button
-                onClick={onNewHelpDeskRequest}
-                variant="outline"
-                className="h-10 gap-2 rounded-xl border-qm-border bg-qm-card px-4 text-sm font-semibold text-qm-text hover:bg-qm-blue-tint"
-              >
-                <Headset className="size-4" /> Help Desk request
-              </Button> */}
             </div>
           </div>
 
-          <section aria-label="Request overview" className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {/* Stats: the four metrics and the 48-hour follow-up share one row */}
+          <section aria-label="Request overview" className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-[repeat(4,minmax(0,1fr))_1.8fr]">
             <Metric
               label="Total requests"
               value={requests.length}
@@ -165,128 +166,127 @@ export default function DashboardPage({
               icon={<Check />}
               accent="purple"
             />
-          </section>
-          <Card className="mb-8 flex flex-col gap-5 rounded-[22px] border-qm-amber/20 bg-qm-amber-tint p-2 ring-qm-border sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-4">
-              <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-qm-amber/10 text-qm-amber">
-                <Clock3 className="size-4" />
+
+            <Card className="col-span-2 flex flex-row items-center gap-3 rounded-[18px] border border-t-4 border-qm-amber/20 bg-qm-amber-tint px-3.5 py-3 ring-qm-border shadow-md dark:shadow-none sm:col-span-4 xl:col-span-1">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-qm-amber/10 text-qm-amber">
+                <Clock3 className="size-5" />
               </div>
-              <div>
-                <p className="text-base font-semibold">48-hour follow-up</p>
-                
-                <p className=" text-sm text-qm-muted">Requests that may need an update from the assigned team.</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-bold">48-hour follow-up</p>
+                <p className="truncate text-[12.5px] text-qm-muted">
+                  <span className="mr-1 text-xl font-bold text-qm-text">{overdue}</span> requests crossed 48 hours
+                </p>
               </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-4 sm:justify-end">
-              <p className="text-sm text-qm-muted">
-                <span className="mr-1 text-2xl font-bold text-qm-text">{overdue}</span> requests crossed 48 hours
-              </p>
               <Button
                 variant="outline"
-                className="h-12 rounded-2xl border-qm-amber/30 bg-qm-card px-5 text-sm font-semibold text-qm-text hover:bg-qm-amber-tint"
+                className="h-8 shrink-0 gap-1.5 rounded-xl border-qm-amber/30 bg-qm-card px-3 text-xs font-semibold text-qm-text hover:bg-qm-amber-tint"
                 onClick={() => setActiveFilter(activeFilter === 'Pending at' ? 'All requests' : 'Pending at')}
               >
-                Review pending <ArrowRight className="size-4" />
+                Review pending <ArrowRight className="size-3.5" />
               </Button>
-            </div>
-          </Card>
+            </Card>
+          </section>
 
-          <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h2 className="text-xl font-bold">Request board</h2>
-              <p className="mt-1 text-sm text-qm-muted">Track requests through each stage.</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative min-w-52 flex-1 sm:flex-none">
-                <Search className="absolute left-3.5 top-3.5 size-4 text-qm-blue" />
-                <Input
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search requests"
-                  className="h-12 rounded-2xl border-qm-input bg-qm-card pl-10 text-sm text-qm-text placeholder:text-qm-placeholder sm:w-64"
-                />
+          {/* Request board: heading and controls on one row */}
+          <section aria-label="Requests by status" className="flex min-h-0 flex-1 flex-col gap-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h2 className="text-lg font-bold">Request board</h2>
+              <p className="text-[13px] text-qm-muted max-[599px]:hidden">Track requests through each stage.</p>
+              <div className="ml-auto flex flex-wrap items-center gap-2">
+                <div className="relative w-40 shrink-0 sm:w-56">
+                  <Search className="absolute left-3 top-2.5 size-4 text-qm-blue" />
+                  <Input
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search requests"
+                    className="h-9 rounded-xl border-qm-input bg-qm-card pl-9 text-[13px] text-qm-text placeholder:text-qm-placeholder"
+                  />
+                </div>
+                <label className="relative">
+                  <span className="sr-only">Filter requests</span>
+                  <Filter className="absolute left-3 top-2.5 size-4 text-qm-blue" />
+                  <select
+                    aria-label="Filter requests"
+                    value={activeFilter}
+                    onChange={(e) => setActiveFilter(e.target.value)}
+                    className="h-9 appearance-none rounded-xl border border-qm-input bg-qm-card py-1 pl-9 pr-8 text-xs font-semibold text-qm-text outline-none focus-visible:border-qm-blue/60 focus-visible:ring-2 focus-visible:ring-qm-blue/20"
+                  >
+                    <option>All requests</option>
+                    <option>Open</option>
+                    <option>Pending at</option>
+                    <option>Closed</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-2.5 top-3 size-3.5 text-qm-muted" />
+                </label>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Sort requests"
+                  className="size-9 rounded-xl border-qm-input bg-qm-card text-qm-text hover:bg-qm-blue-tint"
+                >
+                  <ArrowDownUp className="size-4" />
+                </Button>
               </div>
-              <label className="relative">
-                <span className="sr-only">Filter requests</span>
-                <Filter className="absolute left-3.5 top-4 size-4 text-qm-blue" />
-                <select
-                  aria-label="Filter requests"
-                  value={activeFilter}
-                  onChange={(e) => setActiveFilter(e.target.value)}
-                  className="h-12 appearance-none rounded-2xl border border-qm-input bg-qm-card py-1 pl-10 pr-10 text-sm font-semibold text-qm-text outline-none focus-visible:border-qm-blue/60 focus-visible:ring-2 focus-visible:ring-qm-blue/20"
-                >
-                  <option>All requests</option>
-                  <option>Open</option>
-                  <option>Pending at</option>
-                  <option>Closed</option>
-                </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-4.5 size-3.5 text-qm-muted" />
-              </label>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Sort requests"
-                className="size-12 rounded-2xl border-qm-input bg-qm-card text-qm-text hover:bg-qm-blue-tint"
-              >
-                <ArrowDownUp className="size-4" />
-              </Button>
             </div>
-          </div>
 
-          <section aria-label="Requests by status" className="grid items-start gap-4 lg:grid-cols-3">
-            {columns.map((column) => {
-              const items = filtered
-                .filter((request) => request.status === column.status)
-                .sort((a, b) => {
-                  const createdAtA = Date.parse(a.createdAt ?? '') || 0;
-                  const createdAtB = Date.parse(b.createdAt ?? '') || 0;
-                  return createdAtB - createdAtA;
-                });
-              const totalInColumn = requests.filter((request) => request.status === column.status).length;
-              return (
-                <div
-                  key={column.status}
-                  className="min-w-0 rounded-[22px] border border-qm-border bg-qm-blue-tint/40 p-4 sm:p-5"
-                >
-                  <div className="mb-3 flex items-center justify-between px-1">
-                    <div className="flex items-center gap-2.5">
-                      <span className={`size-3 rounded-full ${column.color}`} />
-                      <h3 className="text-base font-bold">{column.status}</h3>
-                      <span className="rounded-full bg-qm-card px-2.5 py-1 text-xs font-bold text-qm-muted">
-                        {totalInColumn}
-                      </span>
-                    </div>
-                    <button
-                      className="flex size-11 items-center justify-center rounded-2xl text-qm-muted transition-colors hover:bg-qm-blue-tint hover:text-qm-blue"
-                      aria-label={`Options for ${column.status}`}
-                    >
-                      <ChevronDown className="size-4" />
-                    </button>
-                  </div>
-                  <p className="mb-4 px-1 text-sm text-qm-muted">{column.hint}</p>
-                  <div className="space-y-4">
-                    {items.map((request) => (
-                      <RequestCard key={request.id} request={request} onClick={() => onSelectRequest(request.id)} />
-                    ))}
-                    {items.length === 0 && (
-                      <div className="rounded-[20px] border border-dashed border-qm-blue/20 bg-qm-card/60 px-4 py-10 text-center text-sm text-qm-muted">
-                        No requests here
+            <div className="grid min-h-0 gap-3 lg:flex-1 lg:grid-cols-3 lg:items-stretch">
+              {columns.map((column) => {
+                const items = filtered
+                  .filter((request) => request.status === column.status)
+                  .sort((a, b) => {
+                    const createdAtA = Date.parse(a.createdAt ?? '') || 0;
+                    const createdAtB = Date.parse(b.createdAt ?? '') || 0;
+                    return createdAtB - createdAtA;
+                  });
+                const totalInColumn = requests.filter((request) => request.status === column.status).length;
+                return (
+                  <div
+                    key={column.status}
+                    className={`flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[18px] border p-3 ${columnTheme[column.status].container}`}
+                  >
+                    <div className="mb-2 flex shrink-0 items-center justify-between gap-2 px-1">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <span className={`size-2.5 shrink-0 rounded-full ${column.color}`} />
+                        <h3 className="truncate text-base font-bold">{column.status}</h3>
+                        <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${columnTheme[column.status].pill}`}>
+                          {totalInColumn}
+                        </span>
+                        <p className="truncate text-[13px] text-qm-muted max-[599px]:hidden">{column.hint}</p>
                       </div>
+                      <button
+                        className="flex size-8 shrink-0 items-center justify-center rounded-xl text-qm-muted transition-colors hover:bg-qm-blue-tint hover:text-qm-blue"
+                        aria-label={`Options for ${column.status}`}
+                      >
+                        <ChevronDown className="size-4" />
+                      </button>
+                    </div>
+
+                    <div className="max-h-[60vh] space-y-2 overflow-y-auto pr-0.5 [scrollbar-width:none] lg:max-h-none lg:min-h-0 lg:flex-1 [&::-webkit-scrollbar]:hidden">
+                      {items.map((request) => (
+                        <RequestCard key={request.id} request={request} onClick={() => onSelectRequest(request.id)} />
+                      ))}
+                      {items.length === 0 && (
+                        <div className="rounded-[14px] border border-dashed border-qm-blue/20 bg-qm-card/60 px-4 py-6 text-center text-[13px] text-qm-muted">
+                          No requests here
+                        </div>
+                      )}
+                    </div>
+
+                    {column.status === 'Open' && (
+                      <button
+                        onClick={onNewRequest}
+                        className="mt-2 flex min-h-9 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-dashed border-qm-blue/30 text-xs font-semibold text-qm-blue transition-colors hover:border-qm-blue hover:bg-qm-blue-tint"
+                      >
+                        <Plus className="size-4" /> Add request
+                      </button>
                     )}
                   </div>
-                  {column.status === 'Open' && (
-                    <button
-                      onClick={onNewRequest}
-                      className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-qm-blue/30 py-2 text-sm font-semibold text-qm-blue transition-colors hover:border-qm-blue hover:bg-qm-blue-tint"
-                    >
-                      <Plus className="size-4" /> Add request
-                    </button>
-                  )}
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </section>
-          <p className="mt-6 text-center text-sm text-qm-muted">
+
+          <p className="shrink-0 text-center text-[11px] text-qm-muted">
             Showing {filtered.length} of {requests.length} requests <span className="mx-1">{'\u00B7'}</span> Demo data
             for frontend preview
           </p>
@@ -317,18 +317,16 @@ function Metric({
   }[accent];
   return (
     <Card
-      className={`min-h-40 gap-4 rounded-[20px] border border-t-4 bg-qm-card p-5 shadow-md dark:shadow-none ring-qm-border transition-colors hover:border-qm-blue/30 sm:p-6 ${accents}`}
+      className={`flex-row items-center gap-3 rounded-[18px] border border-t-4 bg-qm-card px-3.5 py-3 shadow-md dark:shadow-none ring-qm-border transition-colors hover:border-qm-blue/30 ${accents}`}
     >
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-qm-muted">{label}</p>
-        <span className="flex size-12 items-center justify-center rounded-2xl bg-current/15 [&_svg]:size-5">
-          {icon}
-        </span>
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-current/15 [&_svg]:size-5">
+        {icon}
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-bold text-qm-muted">{label}</p>
+        <p className="truncate text-[12.5px] text-qm-muted">{note}</p>
       </div>
-      <div className="flex items-end justify-between gap-2">
-        <p className="text-[40px] font-bold leading-none tracking-tight text-qm-text">{value}</p>
-        <p className="pb-1 text-xs font-medium text-qm-muted">{note}</p>
-      </div>
+      <p className="shrink-0 text-[32px] font-bold leading-none tracking-tight text-qm-text">{value}</p>
     </Card>
   );
 }
@@ -347,47 +345,47 @@ function RequestCard({ request, onClick }: { request: Request; onClick: () => vo
         }
       }}
       aria-label={`Open request ${request.id}`}
-      className="cursor-pointer gap-4 rounded-[20px] border border-qm-border bg-qm-card p-5 text-qm-text ring-qm-border transition-colors hover:border-qm-blue/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qm-blue sm:p-5"
+      className="cursor-pointer gap-2 rounded-[14px] border border-qm-border bg-qm-card p-3 text-qm-text ring-qm-border transition-colors hover:border-qm-blue/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-qm-blue"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="font-mono text-xs font-semibold text-qm-muted">{request.id}</span>
-        <span aria-hidden className="flex size-10 items-center justify-center rounded-2xl text-qm-muted">
-          <ChevronRight className="size-5" />
+        <span className="truncate font-mono text-xs font-semibold text-qm-muted">{request.id}</span>
+        <span aria-hidden className="flex size-5 shrink-0 items-center justify-center rounded-lg text-qm-muted">
+          <ChevronRight className="size-4" />
         </span>
       </div>
-      <div>
-        <p className="text-base font-bold">{request.callerName}</p>
-        <p className="mt-1 text-sm text-qm-muted">
+      <div className="min-w-0">
+        <p className="truncate text-base font-bold">{request.callerName}</p>
+        <p className="mt-0.5 truncate text-[13px] text-qm-muted">
           {request.callerType} <span className="mx-1">{'\u00B7'}</span> {request.city || request.contactNumber}
         </p>
       </div>
-      <p className="line-clamp-3 text-sm leading-6 text-qm-muted">{request.description}</p>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-qm-violet-tint px-3 py-1.5 text-xs font-semibold text-qm-violet">
+      <p className="line-clamp-2 text-sm leading-5 text-qm-muted">{request.description}</p>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full bg-qm-violet-tint px-2 py-0.5 text-xs font-semibold text-qm-violet">
           {request.category}
         </span>
         {request.status === 'Open' && request.reopened && (
-          <span className="rounded-full bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
+          <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 dark:bg-rose-950/40 dark:text-rose-300">
             Reopened
           </span>
         )}
         {overdue && (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-qm-amber-tint px-3 py-1.5 text-xs font-semibold text-qm-amber">
+          <span className="inline-flex items-center gap-1 rounded-full bg-qm-amber-tint px-2 py-0.5 text-xs font-semibold text-qm-amber">
             <Clock3 className="size-3.5" /> 48h+ follow-up
           </span>
         )}
       </div>
       {request.status === 'Pending at' && (
-        <p className="text-sm font-semibold text-qm-blue">
+        <p className="truncate text-[13px] font-semibold text-qm-blue">
           Pending at: {request.pendingAssignee || request.formData?.pendingAssignee || 'Not Found'}
         </p>
       )}
-      <div className="flex items-center justify-between border-t border-qm-border pt-3">
-        <span className="truncate pr-2 text-xs font-medium text-qm-muted">To: {request.redirectTo}</span>
+      <div className="flex items-center justify-between gap-2 border-t border-qm-border pt-2">
+        <span className="truncate text-xs font-medium text-qm-muted">To: {request.redirectTo}</span>
         <span className="shrink-0 text-xs text-qm-muted">{request.createdLabel}</span>
       </div>
       {request.updatedAt && (
-        <p className="border-t border-qm-border pt-3 text-xs text-qm-muted">
+        <p className="truncate border-t border-qm-border pt-2 text-xs text-qm-muted">
           <span className="font-semibold text-qm-text">{request.reopened && request.status === 'Open' ? 'Reopened at' : 'Updated at'}:</span>{' '}
           {new Date(request.updatedAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
         </p>
