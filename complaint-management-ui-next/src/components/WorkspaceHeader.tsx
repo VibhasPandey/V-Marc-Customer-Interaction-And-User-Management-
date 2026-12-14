@@ -41,11 +41,11 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
             <img src={vMarcLogo} alt="V-Marc" className="size-10 shrink-0 object-contain min-[1200px]:hidden" />
             <div className="flex min-w-0 items-center gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] bg-qm-blue text-white shadow-[0_4px_12px_rgba(40,100,232,0.24)]">
-                <UsersCollaboration aria-hidden className="size-[22px]" />
+                <UsersCollaboration aria-hidden className="size-5.5" />
               </span>
               <div className="qm-title-shine min-w-0">
                 <p className="text-[18px] font-black leading-none tracking-[0.06em]">Customer Interaction and </p>
-                <p className="text-[18px] font-black leading-none tracking-[0.06em]">Service Management Systems </p>
+                <p className="text-[18px] font-black leading-none tracking-[0.06em]">Service Management System </p>
                 {/* <p className="mt-1.5 hidden truncate text-[10px] font-semibold leading-none tracking-[0.035em] text-qm-muted min-[900px]:block">Customer Interaction &amp; Service Management</p> */}
               </div>
             </div>

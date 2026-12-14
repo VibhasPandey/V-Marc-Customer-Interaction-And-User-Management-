@@ -74,7 +74,7 @@ export default function RequestPage({ requestCount, countFlash, isDark, requests
           initialValues={selectedRequest ? makeInitialValues(selectedRequest) : undefined}
           editMode={editing}
           heading={<>
-            <nav aria-label="Breadcrumb" className="mb-1 text-[11px] text-qm-muted">HR workspace <span className="mx-1">/</span> Requests <span className="mx-1">/</span> <span className="font-semibold text-qm-text" aria-current="page">{selectedRequest?.id ?? 'New request'}</span></nav>
+            <nav aria-label="Breadcrumb" className="mb-1 text-[11px] text-qm-muted">My workspace <span className="mx-1">/</span> Requests <span className="mx-1">/</span> <span className="font-semibold text-qm-text" aria-current="page">{selectedRequest?.id ?? 'New request'}</span></nav>
             <h1 className="text-[22px] font-bold leading-tight tracking-tight">{editing ? `Update ${selectedRequest.id}` : 'Create request'}</h1>
           </>}
         />
