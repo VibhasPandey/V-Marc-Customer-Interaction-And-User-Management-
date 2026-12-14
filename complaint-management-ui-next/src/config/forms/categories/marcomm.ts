@@ -7,7 +7,7 @@ const marcommOptions = masterOptionSeeds['complaint.marcomm.issueType']['*'];
 
 export const marcomm: CategoryDef = {
   name: 'Marcomm',
-  routesTo: 'Marketing Head',
+  routesTo: 'Marcomm',
   sections: [
     {
       id: 'marcommDetails',

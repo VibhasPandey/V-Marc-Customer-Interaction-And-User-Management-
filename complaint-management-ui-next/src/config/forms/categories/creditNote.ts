@@ -4,7 +4,7 @@ import type { CategoryDef } from './shared';
 
 export const creditNote: CategoryDef = {
   name: 'Credit Note',
-  routesTo: 'SAP Team Head / Sales Rep',
+  routesTo: 'Finance',
   sections: [
     {
       id: 'creditNoteDetails',

@@ -13,7 +13,7 @@ const [repairRequestFields, serviceFollowUpFields] = splitRepairFields(repairFie
 
 export const verticals: CategoryDef = {
   name: 'Verticals',
-  routesTo: 'Vertical/State Head',
+  routesTo: 'Sales & Marketing',
   sections: [
     {
       id: 'verticalsDetails',

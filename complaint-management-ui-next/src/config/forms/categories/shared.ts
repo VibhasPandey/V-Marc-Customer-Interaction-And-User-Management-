@@ -129,7 +129,7 @@ export const repairFields = (category: 'FMEG' | 'Verticals'): Array<FieldDef> =>
     placeholder: 'Select category',
     visible: isRepair,
   },
-  { id: 'defectReported', label: 'Defect reported', control: 'textarea', span: 'all', required: true, visible: isRepair },
+  { id: 'defectReported', label: 'Additional Info', control: 'textarea', span: 'all', visible: isRepair },
   {
     id: 'serviceAction',
     label: 'Needed action',
