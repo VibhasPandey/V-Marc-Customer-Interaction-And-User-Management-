@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Bell, Moon, Search, Sun, UsersCollaboration } from 'lucide-react';
+import { Bell, Moon, Search, Sun, User, UsersCollaboration } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import vMarcLogo from '@/assets/v-marc-mark.png';
@@ -20,6 +20,8 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
   const [searchMessage, setSearchMessage] = useState('');
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [selectedSuggestion, setSelectedSuggestion] = useState(-1);
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
   const suggestions = searchTerm.trim()
     ? requests.filter((request) => matchesRequestSearch(request, searchTerm)).slice(0, 6)
     : [];
@@ -87,8 +89,13 @@ export default function WorkspaceHeader({ isDark, onToggleTheme, backButton, cen
             {searchMessage && !suggestionsOpen && <p role="status" className="absolute left-3 right-3 top-full z-50 mt-1 rounded-lg border border-qm-border bg-qm-card px-3 py-2 text-xs font-medium text-qm-muted shadow-lg">{searchMessage}</p>}
           </form>}
           <div className="ml-auto flex shrink-0 items-center gap-2">
+            <div className="hidden min-w-0 max-w-64 text-right min-[1024px]:block">
+              <p className="truncate text-[15px] font-bold leading-tight tracking-tight text-qm-text">{greeting}, Support</p>
+              <p className="truncate text-[11.5px] leading-tight text-qm-muted">See what's happening with your requests today.</p>
+            </div>
+            <span aria-hidden className="hidden h-5 w-px bg-qm-border min-[1024px]:block" />
             <Button variant="ghost" size="icon" aria-label="Notifications" className="size-9 rounded-lg text-qm-muted hover:bg-qm-blue-tint hover:text-qm-blue"><Bell className="size-4" /></Button>
-            <span className="inline-flex h-8 items-center gap-2 rounded-full border border-qm-border bg-qm-page px-3 text-xs font-semibold max-[599px]:px-2"><span className="size-1.5 rounded-full bg-qm-green" /><span className="max-[599px]:sr-only">Support</span></span>
+            <Button variant="ghost" size="icon" aria-label="User profile" className="size-9 rounded-full border border-qm-border bg-qm-page text-qm-text hover:bg-qm-blue-tint hover:text-qm-blue"><User className="size-4" /></Button>
             <Button variant="outline" size="icon" onClick={onToggleTheme} aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'} className="hidden size-9 rounded-lg border-qm-border bg-qm-card text-qm-text hover:bg-qm-blue-tint">{isDark ? <Sun /> : <Moon />}</Button>
           </div>
         </div>
