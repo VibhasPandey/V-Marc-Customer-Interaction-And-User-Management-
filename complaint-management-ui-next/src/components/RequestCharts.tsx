@@ -4,13 +4,10 @@ import type { Request } from '@/types/requests';
 
 type RequestChartsProps = {
   requests: Request[];
+  rangeDays: number;
+  rangeLabel: string;
+  rangeSubtitle: string;
 };
-
-const ranges = [
-  { label: '7 Days', days: 7 },
-  { label: '30 Days', days: 30 },
-  { label: '90 Days', days: 90 },
-] as const;
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -22,8 +19,7 @@ const statusColors = {
   Closed: 'var(--qm-green)',
 } as const;
 
-export default function RequestCharts({ requests }: RequestChartsProps) {
-  const [rangeDays, setRangeDays] = useState<number>(7);
+export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSubtitle }: RequestChartsProps) {
   const [now] = useState(() => Date.now());
 
   const overview = useMemo(() => {
@@ -83,32 +79,20 @@ export default function RequestCharts({ requests }: RequestChartsProps) {
     <div className="grid min-h-0 gap-3 lg:flex-1 lg:grid-cols-3">
       <section aria-label="Request overview chart" className="flex min-h-0 min-w-0 flex-col rounded-[18px] border border-qm-border bg-qm-card p-3 shadow-md dark:shadow-none lg:col-span-2">
         <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-[15px] font-bold leading-tight">Request Overview</h2>
-            <p className="text-[11.5px] text-qm-muted">Cumulative requests over the last {rangeDays} days</p>
+          <div className="pt-0.5 px-0.5">
+            <h2 className="text-[20px] font-bold leading-tight">Request Overview</h2>
+            <p className="text-[13px] text-qm-muted">Cumulative requests over {rangeSubtitle}</p>
           </div>
-          <div className="flex items-center gap-2">
-            <div className="flex gap-1">
-              {ranges.map((range) => (
-                <button
-                  key={range.days}
-                  type="button"
-                  onClick={() => setRangeDays(range.days)}
-                  aria-pressed={rangeDays === range.days}
-                  className={`h-7 rounded-full px-2.5 text-[11px] font-semibold transition-colors ${rangeDays === range.days ? 'bg-qm-blue text-white dark:text-qm-page' : 'text-qm-muted hover:bg-qm-blue-tint hover:text-qm-blue'}`}
-                >
-                  {range.label}
-                </button>
-              ))}
-            </div>
-            <div className="hidden items-center gap-3 text-[11px] font-medium text-qm-muted sm:flex">
+          <div className="flex items-center gap-2 px-0.5">
+            <span className="h-7 rounded-full bg-qm-blue-tint px-2.5 text-[12px] font-semibold leading-7 text-qm-blue">{rangeLabel}</span>
+            <div className="hidden items-center gap-3 text-[12px] font-medium text-qm-muted sm:flex">
               <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-blue" /> Total <span className="font-bold text-qm-text">{overview.latestTotal}</span></span>
               <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-green" /> Closed <span className="font-bold text-qm-text">{overview.latestClosed}</span></span>
               <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-amber" /> Pending <span className="font-bold text-qm-text">{overview.latestPending}</span></span>
             </div>
           </div>
         </div>
-        <div className="h-36 w-full min-w-0 lg:h-auto lg:min-h-0 lg:flex-1">
+        <div className="h-48 w-full min-w-0 lg:h-auto lg:min-h-[190px] lg:flex-1">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={trendData} margin={{ top: 10, right: 14, left: 4, bottom: 2 }}>
               <defs>
@@ -154,11 +138,11 @@ export default function RequestCharts({ requests }: RequestChartsProps) {
 
       <section aria-label="Request status" className="flex min-h-0 min-w-0 flex-col rounded-[18px] border border-qm-border bg-qm-card p-3 shadow-md dark:shadow-none">
         <div className="flex items-start justify-between gap-2">
-          <div>
-            <h2 className="text-[15px] font-bold leading-tight">Request Status</h2>
-            <p className="text-[11.5px] text-qm-muted">Share of requests by status</p>
+          <div className="pt-0.5 px-0.5">
+            <h2 className="text-[20px] font-bold leading-tight">Request Status</h2>
+            <p className="text-[13px] text-qm-muted">Share of requests by status</p>
           </div>
-          <span className="rounded-full bg-qm-blue-tint px-2.5 py-1 text-[11px] font-semibold text-qm-blue">
+          <span className="rounded-full bg-qm-blue-tint px-2.5 py-1 text-[12px] font-semibold text-qm-blue">
             {totalRequests} total
           </span>
         </div>
@@ -202,11 +186,11 @@ export default function RequestCharts({ requests }: RequestChartsProps) {
             </ul>
             <div className="grid grid-cols-2 gap-2 border-t border-qm-border pt-2.5">
               <div>
-                <p className="text-[11px] text-qm-muted">Active requests</p>
+                <p className="text-[13px] text-qm-muted">Active requests</p>
                 <p className="text-sm font-bold text-qm-text">{activeCount}</p>
               </div>
               <div>
-                <p className="text-[11px] text-qm-muted">Closed rate</p>
+                <p className="text-[13px] text-qm-muted">Closed rate</p>
                 <p className="text-sm font-bold text-qm-green">{closedRate}%</p>
               </div>
             </div>
