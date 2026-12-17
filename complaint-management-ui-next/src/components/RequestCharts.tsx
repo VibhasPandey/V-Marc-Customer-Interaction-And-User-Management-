@@ -13,31 +13,37 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 const createdTime = (request: Request, now: number) => Date.parse(request.createdAt ?? '') || now - request.ageHours * 60 * 60 * 1000;
 
+const statusAt = (request: Request, time: number, created: number) => {
+  const updated = Date.parse(request.updatedAt ?? '');
+  const changedAt = Number.isFinite(updated) && updated > created ? updated : created;
+  return time >= changedAt ? request.status : 'Open';
+};
+
 const statusColors = {
-  Open: 'var(--qm-blue)',
-  'Pending at': 'var(--qm-amber)',
-  Closed: 'var(--qm-green)',
+  Open: 'var(--qm-amber)',
+  'Pending at': 'var(--qm-blue)',
+  Closed: 'var(--qm-violet)',
 } as const;
 
 export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSubtitle }: RequestChartsProps) {
   const [now] = useState(() => Date.now());
 
   const overview = useMemo(() => {
+    const items = requests.map((request) => ({ request, created: createdTime(request, now) }));
     const data = Array.from({ length: rangeDays }, (_, index) => {
       const dayEnd = now - (rangeDays - 1 - index) * DAY_MS;
       const dayStart = dayEnd - DAY_MS;
-      const created = requests.filter((request) => createdTime(request, now) <= dayEnd);
-      const dayCreated = requests.filter((request) => {
-        const time = createdTime(request, now);
-        return time > dayStart && time <= dayEnd;
-      });
+      const created = items.filter((item) => item.created <= dayEnd);
+      const dayCreated = items.filter((item) => item.created > dayStart && item.created <= dayEnd);
+      const closed = created.filter((item) => statusAt(item.request, dayEnd, item.created) === 'Closed');
+      const pending = created.filter((item) => statusAt(item.request, dayEnd, item.created) === 'Pending at');
       return {
         label: new Date(dayStart + DAY_MS).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }),
         Total: created.length,
-        Closed: created.filter((request) => request.status === 'Closed').length,
-        Pending: created.filter((request) => request.status === 'Pending at').length,
+        Closed: closed.length,
+        Pending: pending.length,
         newCount: dayCreated.length,
-        newClosed: dayCreated.filter((request) => request.status === 'Closed').length,
+        newClosed: dayCreated.filter((item) => statusAt(item.request, dayEnd, item.created) === 'Closed').length,
       };
     });
     const windowStart = now - rangeDays * DAY_MS;
@@ -86,9 +92,9 @@ export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSu
           <div className="flex items-center gap-2 px-0.5">
             <span className="h-7 rounded-full bg-qm-blue-tint px-2.5 text-[12px] font-semibold leading-7 text-qm-blue">{rangeLabel}</span>
             <div className="hidden items-center gap-3 text-[12px] font-medium text-qm-muted sm:flex">
-              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-blue" /> Total <span className="font-bold text-qm-text">{overview.latestTotal}</span></span>
-              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-green" /> Closed <span className="font-bold text-qm-text">{overview.latestClosed}</span></span>
-              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-amber" /> Pending <span className="font-bold text-qm-text">{overview.latestPending}</span></span>
+              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-green" /> Total <span className="font-bold text-qm-text">{overview.latestTotal}</span></span>
+              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-violet" /> Closed <span className="font-bold text-qm-text">{overview.latestClosed}</span></span>
+              <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-qm-blue" /> Pending <span className="font-bold text-qm-text">{overview.latestPending}</span></span>
             </div>
           </div>
         </div>
@@ -97,12 +103,12 @@ export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSu
             <AreaChart data={trendData} margin={{ top: 10, right: 14, left: 4, bottom: 2 }}>
               <defs>
                 <linearGradient id="totalFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--qm-blue)" stopOpacity={0.3} />
-                  <stop offset="100%" stopColor="var(--qm-blue)" stopOpacity={0} />
+                  <stop offset="0%" stopColor="var(--qm-green)" stopOpacity={0.3} />
+                  <stop offset="100%" stopColor="var(--qm-green)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="closedFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--qm-green)" stopOpacity={0.22} />
-                  <stop offset="100%" stopColor="var(--qm-green)" stopOpacity={0} />
+                  <stop offset="0%" stopColor="var(--qm-violet)" stopOpacity={0.22} />
+                  <stop offset="100%" stopColor="var(--qm-violet)" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid vertical={false} stroke="var(--qm-border)" strokeDasharray="3 3" />
@@ -121,16 +127,16 @@ export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSu
                 labelFormatter={(label) => `${label} (day ending)`}
                 contentStyle={{ borderRadius: 12, border: '1px solid var(--qm-border)', background: 'var(--qm-card)', color: 'var(--qm-text)', fontSize: 12 }}
               />
-              <Area type="monotone" dataKey="Total" name="Total requests" stroke="var(--qm-blue)" strokeWidth={2.6} fill="url(#totalFill)" dot={{ r: 2.5, strokeWidth: 1.5, stroke: 'var(--qm-card)', fill: 'var(--qm-blue)' }} activeDot={{ r: 4.5 }} />
-              <Area type="monotone" dataKey="Closed" name="Closed" stroke="var(--qm-green)" strokeWidth={2.2} fill="url(#closedFill)" dot={{ r: 2.5, strokeWidth: 1.5, stroke: 'var(--qm-card)', fill: 'var(--qm-green)' }} activeDot={{ r: 4.5 }} />
-              <Area type="monotone" dataKey="Pending" name="Pending at" stroke="var(--qm-amber)" strokeWidth={2.2} fill="transparent" dot={{ r: 2.5, strokeWidth: 1.5, stroke: 'var(--qm-card)', fill: 'var(--qm-amber)' }} activeDot={{ r: 4.5 }} />
+              <Area type="monotone" dataKey="Total" name="Total requests" stroke="var(--qm-green)" strokeWidth={2.6} fill="url(#totalFill)" dot={{ r: 2.5, strokeWidth: 1.5, stroke: 'var(--qm-card)', fill: 'var(--qm-green)' }} activeDot={{ r: 4.5 }} />
+              <Area type="monotone" dataKey="Closed" name="Closed" stroke="var(--qm-violet)" strokeWidth={2.2} fill="url(#closedFill)" dot={{ r: 2.5, strokeWidth: 1.5, stroke: 'var(--qm-card)', fill: 'var(--qm-violet)' }} activeDot={{ r: 4.5 }} />
+              <Area type="monotone" dataKey="Pending" name="Pending at" stroke="var(--qm-blue)" strokeWidth={2.2} fill="transparent" dot={{ r: 2.5, strokeWidth: 1.5, stroke: 'var(--qm-card)', fill: 'var(--qm-blue)' }} activeDot={{ r: 4.5 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-qm-border/70 pt-2 text-[11px] text-qm-muted">
           <span>New in period: <span className="font-bold text-qm-text">{overview.newTotal}</span></span>
-          <span>Closed: <span className="font-bold text-qm-green">{overview.newClosed}</span></span>
-          <span>Pending: <span className="font-bold text-qm-amber">{overview.newPending}</span></span>
+          <span>Closed: <span className="font-bold text-qm-violet">{overview.newClosed}</span></span>
+          <span>Pending: <span className="font-bold text-qm-blue">{overview.newPending}</span></span>
           <span>Avg per day: <span className="font-bold text-qm-text">{overview.dailyAverage}</span></span>
           <span>Busiest day: <span className="font-bold text-qm-text">{overview.busiestLabel ? `${overview.busiestLabel} (${overview.busiestCount})` : 'None'}</span></span>
         </div>
@@ -161,7 +167,7 @@ export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSu
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-2xl font-bold leading-none lg:text-[28px]">{totalRequests}</span>
               <span className="text-xs text-qm-muted">Total</span>
-              <span className="mt-1 text-[11px] font-semibold text-qm-green">{closedRate}% closed</span>
+              <span className="mt-1 text-[11px] font-semibold text-qm-violet">{closedRate}% closed</span>
             </div>
           </div>
           <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-3">
@@ -191,7 +197,7 @@ export default function RequestCharts({ requests, rangeDays, rangeLabel, rangeSu
               </div>
               <div>
                 <p className="text-[13px] text-qm-muted">Closed rate</p>
-                <p className="text-sm font-bold text-qm-green">{closedRate}%</p>
+                <p className="text-sm font-bold text-qm-violet">{closedRate}%</p>
               </div>
             </div>
           </div>

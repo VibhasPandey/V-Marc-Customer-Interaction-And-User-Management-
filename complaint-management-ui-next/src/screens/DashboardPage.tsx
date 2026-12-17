@@ -64,6 +64,15 @@ const parseDay = (value: string, endOfDay: boolean) => {
 
 const createdTime = (request: Request, now: number) => Date.parse(request.createdAt ?? '') || now - request.ageHours * 60 * 60 * 1000;
 
+const updatedTime = (request: Request, now: number) => {
+  const created = createdTime(request, now);
+  const updated = Date.parse(request.updatedAt ?? '');
+  return Number.isFinite(updated) && updated > created ? updated : created;
+};
+
+const followUpStatuses: Request['status'][] = ['Open', 'Pending at'];
+const isFollowUp = (request: Request) => followUpStatuses.includes(request.status) && request.ageHours >= 48;
+
 const natureOf = (request: Request): 'Enquiry' | 'Complaint' =>
   request.formData?.nature === 'Enquiry' || (!request.formData?.nature && request.category === 'Enquiry') ? 'Enquiry' : 'Complaint';
 
@@ -101,7 +110,7 @@ export default function DashboardPage({
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState('All requests');
   const [collapsedColumns, setCollapsedColumns] = useState<Set<Request['status']>>(new Set());
-  const [datePreset, setDatePreset] = useState<DatePreset>('today');
+  const [datePreset, setDatePreset] = useState<DatePreset>('7d');
   const [customFrom, setCustomFrom] = useState(() => isoDate(now - 6 * DAY_MS));
   const [customTo, setCustomTo] = useState(() => isoDate(now));
   const [nature, setNature] = useState<NatureFilter>('Both');
@@ -138,8 +147,10 @@ export default function DashboardPage({
   const scoped = useMemo(
     () =>
       requests.filter((request) => {
-        const time = createdTime(request, now);
-        if (time < dateRange.start || time > dateRange.end) return false;
+        const created = createdTime(request, now);
+        const updated = updatedTime(request, now);
+        const inRange = (time: number) => time >= dateRange.start && time <= dateRange.end;
+        if (!inRange(created) && !inRange(updated)) return false;
         return nature === 'Both' || natureOf(request) === nature;
       }),
     [requests, dateRange, nature, now]
@@ -164,13 +175,15 @@ export default function DashboardPage({
     () =>
       scoped.filter((request) => {
         const matchesQuery = matchesRequestSearch(request, query);
-        const matchesFilter = activeFilter === 'All requests' || request.status === activeFilter;
+        const matchesFilter =
+          activeFilter === 'All requests' ||
+          (activeFilter === 'Follow-up (48h+)' ? isFollowUp(request) : request.status === activeFilter);
         return matchesQuery && matchesFilter;
       }),
     [scoped, query, activeFilter]
   );
 
-  const overdue = scoped.filter((request) => request.status !== 'Closed' && request.ageHours >= 48).length;
+  const overdue = scoped.filter(isFollowUp).length;
   const counts = {
     open: scoped.filter((r) => r.status === 'Open').length,
     pending: scoped.filter((r) => r.status === 'Pending at').length,
@@ -335,7 +348,7 @@ export default function DashboardPage({
               <Button
                 variant="outline"
                 className="h-9 shrink-0 gap-1.5 rounded-xl border-qm-amber/30 bg-qm-card px-3 text-md font-semibold text-qm-text hover:bg-qm-amber-tint"
-                onClick={() => setActiveFilter(activeFilter === 'Pending at' ? 'All requests' : 'Pending at')}
+                onClick={() => setActiveFilter(activeFilter === 'Follow-up (48h+)' ? 'All requests' : 'Follow-up (48h+)')}
               >
                 Review pending <ArrowRight className="size-3.5" />
               </Button>
@@ -383,6 +396,7 @@ export default function DashboardPage({
                     <option>Open</option>
                     <option>Pending at</option>
                     <option>Closed</option>
+                    <option>Follow-up (48h+)</option>
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-2.5 top-3 size-3.5 text-qm-muted" />
                 </label>
@@ -524,7 +538,7 @@ function Metric({
 }
 
 function RequestCard({ request, onClick }: { request: Request; onClick: () => void }) {
-  const overdue = request.status !== 'Closed' && request.ageHours >= 48;
+  const overdue = isFollowUp(request);
   return (
     <Card
       role="button"
